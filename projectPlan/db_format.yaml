@@ -1,0 +1,68 @@
+books:
+  Book_ID:
+    author: The Author
+    description: This is the description of the book.
+    enabled: true
+    number_of_pages: 480
+    publisher: The Publisher
+    tags:
+      - tag1
+      - tag2
+    title: The name of the book.
+books_contents:
+  Book_ID:
+    chapters:
+      01:
+        title: First chapter
+        pages:
+          01:
+            footer: Pa1 Footer
+            header: Pa1 Header
+            paragraphs:
+              01:
+                footer: Pg1 Footer
+                header: Pg1 Header
+                content: All the paragraph content you want to appear.
+              02:
+                footer: Pg2 Footer
+                header: Pg2 Header
+                content: All the paragraph content you want to appear.
+          02:
+            footer: Pa1 Footer
+            header: Pa1 Header
+            paragraphs:
+              01:
+                footer: Pg1 Footer
+                header: Pg1 Header
+                content: All the paragraph content you want to appear.
+              02:
+                footer: Pg2 Footer
+                header: Pg2 Header
+                content: All the paragraph content you want to appear.
+      02:
+        title: Second chapter
+        pages:
+          01:
+            footer: Pa1 Footer
+            header: Pa1 Header
+            paragraphs:
+              01:
+                footer: Pg1 Footer
+                header: Pg1 Header
+                content: All the paragraph content you want to appear.
+              02:
+                footer: Pg2 Footer
+                header: Pg2 Header
+                content: All the paragraph content you want to appear.
+          02:
+            footer: Pa1 Footer
+            header: Pa1 Header
+            paragraphs:
+              01:
+                footer: Pg1 Footer
+                header: Pg1 Header
+                content: All the   paragraph content you want to appear.
+              02:
+                footer: Pg2 Footer
+                header: Pg2 Header
+                content: All the paragraph content you want to appear.

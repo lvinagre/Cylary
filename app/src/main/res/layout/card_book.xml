@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="book"
+            type="com.cnvbv.cylary.models.Book" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/book_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_default"
+        app:cardCornerRadius="@dimen/book_card_corner"
+        app:cardElevation="@dimen/book_card_elevation">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/card_book_cover"
+                android:layout_width="@dimen/book_card_cover_width"
+                android:layout_height="@dimen/book_card_cover_height"
+                android:scaleType="fitXY"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/card_book_title_wrapper"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/primary_light"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/card_book_cover"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/card_book_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/margin_small"
+                    android:fontFamily="sans-serif"
+                    android:text="@{book.title}"
+                    android:textAlignment="center"
+                    android:textColor="@color/primary_text"
+                    android:textSize="@dimen/book_card_title_text" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/card_book_author_wrapper"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/primary_light"
+                app:layout_constraintEnd_toEndOf="@id/card_book_title_wrapper"
+                app:layout_constraintStart_toStartOf="@id/card_book_title_wrapper"
+                app:layout_constraintTop_toBottomOf="@id/card_book_title_wrapper">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/card_book_author"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/margin_small"
+                    android:fontFamily="sans-serif"
+                    android:text="@{book.author}"
+                    android:textAlignment="center"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/book_card_author_text"
+                    android:textStyle="italic" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/primary_light"
+                app:layout_constraintBottom_toBottomOf="@id/card_book_cover"
+                app:layout_constraintEnd_toEndOf="@id/card_book_title_wrapper"
+                app:layout_constraintStart_toStartOf="@id/card_book_title_wrapper"
+                app:layout_constraintTop_toBottomOf="@id/card_book_author_wrapper">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/card_book_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/margin_small"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/book_card_tags_text" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <com.cnvbv.cylary.utils.JustifyTextView
+                android:id="@+id/card_book_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_default"
+                android:breakStrategy="high_quality"
+                android:fontFamily="serif"
+                android:justificationMode="inter_word"
+                android:text="@{book.description}"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/text_default"
+                app:layout_constraintBottom_toTopOf="@id/card_book_publisher_pages_wrapper"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_book_cover" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/card_book_publisher_pages_wrapper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/primary_light"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/card_book_publisher_pages"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="@dimen/margin_small"
+                    android:fontFamily="sans-serif"
+                    android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher) + ` - ` + String.format(@string/book_pages, book.number_of_pages)}"
+                    android:textAlignment="center"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="@dimen/book_card_publisher_pages_text" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

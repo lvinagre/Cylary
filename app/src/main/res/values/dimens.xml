@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="book_card_author_text">14sp</dimen>
+    <dimen name="book_card_elevation">10dp</dimen>
+    <dimen name="book_card_corner">10dp</dimen>
+    <dimen name="book_card_cover_height">178dp</dimen>
+    <dimen name="book_card_cover_width">125dp</dimen>
+    <dimen name="book_card_publisher_pages_text">14sp</dimen>
+    <dimen name="book_card_tags_text">14sp</dimen>
+    <dimen name="book_card_title_text">25sp</dimen>
+    <dimen name="book_list_display_icon">32dp</dimen>
+    <dimen name="book_read_book_title_text">25sp</dimen>
+    <dimen name="book_read_bookmark_flag">24dp</dimen>
+    <dimen name="book_read_chapter_text">18sp</dimen>
+    <dimen name="book_read_icon_size">300dp</dimen>
+    <dimen name="book_read_load_content_text">18sp</dimen>
+    <dimen name="book_read_page_footer_text">16sp</dimen>
+    <dimen name="book_read_page_header_text">16sp</dimen>
+    <dimen name="book_read_paragraph_content_text">14sp</dimen>
+    <dimen name="book_read_paragraph_footer_text">11sp</dimen>
+    <dimen name="book_read_paragraph_header_text">11sp</dimen>
+    <dimen name="login_icon_size">300dp</dimen>
+    <dimen name="margin_default">10dp</dimen>
+    <dimen name="margin_increased">100dp</dimen>
+    <dimen name="margin_small">5dp</dimen>
+    <dimen name="profile_icon_size">100dp</dimen>
+    <dimen name="profile_salutation_text">16sp</dimen>
+    <dimen name="text_default">16sp</dimen>
+</resources>

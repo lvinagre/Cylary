@@ -1,0 +1,206 @@
+package com.cnvbv.cylary
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.widget.LinearLayoutCompat
+import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Observer
+import androidx.navigation.fragment.navArgs
+import com.cnvbv.cylary.databinding.FragmentBookReadBinding
+import com.cnvbv.cylary.models.Paragraph
+import com.cnvbv.cylary.utils.JustifyTextView
+import com.cnvbv.cylary.viewmodels.BookReadViewModel
+import com.google.android.material.snackbar.Snackbar
+import kotlin.math.absoluteValue
+
+private const val IMAGE_URL_PREFIX = "imageUrl!"
+
+class BookReadFragment : Fragment() {
+
+    private val args: BookReadFragmentArgs by navArgs()
+    private val bookReadViewModel: BookReadViewModel by activityViewModels()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val binding = FragmentBookReadBinding
+            .inflate(inflater, container, false)
+            .apply {
+                lifecycleOwner = viewLifecycleOwner
+                viewModel = bookReadViewModel
+
+                // Control swipe on reader - check bookPageReader.setOnTouchListener
+                val swipeDistance: Float = resources.displayMetrics.widthPixels.toFloat() / 2
+                var swipeXInit: Float = 0f
+                var swipeXFinal: Float = 0f
+                var swipeYInit: Float = 0f
+                var swipeYFinal: Float = 0f
+
+                bookReadViewModel.loadingBookContent.observe(viewLifecycleOwner, Observer {
+                    if (!it) {
+                        changeReadingContent(
+                            bookReadChapterTitle,
+                            bookReadPageCounter,
+                            bookReadPageFooter,
+                            bookReadPageHeader,
+                            bookReadPageParagraphs
+                        )
+                    }
+                })
+
+                bookPageReader.setOnTouchListener { v, event ->
+                    when (event.action) {
+                        MotionEvent.ACTION_DOWN -> {
+                            swipeXInit = event.x
+                            swipeYInit = event.y
+                            true
+                        }
+                        MotionEvent.ACTION_UP -> {
+                            swipeXFinal = event.x
+
+                            if ((swipeXFinal - swipeXInit).absoluteValue > swipeDistance) {
+                                if (swipeXFinal > swipeXInit) {
+                                    bookReadViewModel.loadPage(false)
+                                } else {
+                                    bookReadViewModel.loadPage(true)
+                                }
+                                bookPageReader.scrollTo(0, 0)
+                            }
+                            true
+                        }
+                        MotionEvent.ACTION_MOVE -> {
+                            swipeYFinal = event.y
+                            bookPageReader.smoothScrollBy(
+                                0,
+                                (swipeYFinal - swipeYInit).toInt().unaryMinus()
+                            )
+                            swipeYInit = swipeYFinal
+                            true
+                        }
+                        else -> true
+                    }
+                }
+
+                bookReadViewModel.userMessage.observe(viewLifecycleOwner, Observer {
+                    if (!it.isNullOrEmpty())
+                        Snackbar.make(
+                            requireView(),
+                            it,
+                            Snackbar.LENGTH_LONG
+                        ).show()
+                })
+
+                bookReadViewModel.loadBook(args.bookId, args.book, args.bookmark)
+            }
+        return binding.root
+    }
+
+    private fun changeReadingContent(
+        chapterTitle: TextView,
+        pageCounter: TextView,
+        pageFooter: TextView,
+        pageHeader: TextView,
+        pageParagraphs: LinearLayoutCompat
+    ) {
+        chapterTitle.text = getCurrentChapterTitle()
+
+        pageCounter.text = getString(
+            R.string.book_page_counter,
+            getCurrentPageRealNumber(),
+            bookReadViewModel.readingBook.number_of_pages
+        )
+
+        getCurrentPageFooter().run {
+            if (this.isNullOrEmpty()) {
+                pageFooter.visibility = View.GONE
+            } else {
+                pageFooter.visibility = View.VISIBLE
+                pageFooter.text = this
+            }
+        }
+
+        getCurrentPageHeader().run {
+            if (this.isNullOrEmpty()) {
+                pageHeader.visibility = View.GONE
+            } else {
+                pageHeader.visibility = View.VISIBLE
+                pageHeader.updatePadding(
+                    bottom = resources.getDimension(R.dimen.margin_small).toInt()
+                )
+                pageHeader.text = this
+            }
+        }
+        pageParagraphs.removeAllViews()
+        getCurrentPageParagraphs().forEach {
+            if (it.header.isNotEmpty()) {
+                val header =
+                    LayoutInflater.from(this.context)
+                        .inflate(R.layout.layout_paragraph_header, null) as JustifyTextView
+                pageParagraphs.addView(header)
+                header.text = it.header
+            }
+            if (it.content.isNotEmpty()) {
+                if (it.content.startsWith(IMAGE_URL_PREFIX, true)) {
+                    val paragraph = LayoutInflater.from(this.context)
+                        .inflate(R.layout.layout_paragraph_content_image, null) as ImageView
+                    pageParagraphs.addView(paragraph)
+                    bookReadViewModel.loadParagraphImage(
+                        it.content.split(IMAGE_URL_PREFIX)[1],
+                        paragraph
+                    )
+                        .placeholder(R.drawable.book_anim)
+                        .into(paragraph)
+                } else {
+                    val paragraph = LayoutInflater.from(this.context)
+                        .inflate(R.layout.layout_paragraph_content, null) as JustifyTextView
+                    pageParagraphs.addView(paragraph)
+                    paragraph.text = it.content
+                    if (it.footer.isNullOrEmpty())
+                        paragraph.updatePadding(
+                            bottom = resources.getDimension(R.dimen.margin_small).toInt()
+                        )
+                }
+            }
+            if (it.footer.isNotEmpty()) {
+                val footer = LayoutInflater.from(this.context)
+                    .inflate(R.layout.layout_paragraph_footer, null) as JustifyTextView
+                pageParagraphs.addView(footer)
+                footer.text = it.footer
+                footer.updatePadding(
+                    bottom = resources.getDimension(R.dimen.margin_small).toInt()
+                )
+            }
+        }
+        pageParagraphs.invalidate()
+    }
+
+    private fun getCurrentChapterTitle(): String =
+        "${getString(
+            R.string.chapter,
+            (bookReadViewModel.currentChapter + 1).toString()
+        )} ${bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].title}"
+
+    private fun getCurrentPageFooter(): String =
+        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].footer
+
+    private fun getCurrentPageRealNumber(): Int =
+        (bookReadViewModel.readingBook.chapters
+            .filterIndexed { index, _ -> index < bookReadViewModel.currentChapter }
+            .map { chapter -> chapter.pages.size }
+            .sum() + bookReadViewModel.currentPage + 1)
+
+    fun getCurrentPageHeader(): String =
+        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].header
+
+    private fun getCurrentPageParagraphs(): MutableList<Paragraph> =
+        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].paragraphs
+}

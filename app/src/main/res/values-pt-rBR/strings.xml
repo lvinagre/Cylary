@@ -1,0 +1,37 @@
+<resources>
+    <string name="book_details_author">Autor: %s</string>
+    <string name="book_details_publisher">Editora: %s</string>
+    <string name="book_details_pages">Páginas: %d</string>
+    <string name="book_details_tags">Tags: %s</string>
+    <string name="book_pages">%d páginas</string>
+    <string name="book_page_counter">Página %d de %d</string>
+    <string name="book_no_publisher">Não publicado</string>
+    <string name="book_search">Procurar livro…</string>
+    <string name="books">Livros</string>
+    <string name="cancel">Cancelar</string>
+    <string name="chapter">"Capítulo %s: "</string>
+    <string name="confirm">Confirmar</string>
+    <string name="email">Email</string>
+    <string name="email_change">Alterar email</string>
+    <string name="email_current">Email atual</string>
+    <string name="email_new">Novo email</string>
+    <string name="login">Login</string>
+    <string name="login_progress">Fazendo login…</string>
+    <string name="logout">Logout</string>
+    <string name="password">Senha</string>
+    <string name="password_forgot">Esqueci minha senha</string>
+    <string name="password_reset">Resetar minha senha</string>
+    <string name="password_reset_email">Email para troca de senha enviado!</string>
+    <string name="payment_error">O pagamento não foi efetuado. Por favor, tente novamente…\nSe precisar de ajuda, entre em contato conosco!</string>
+    <string name="payment_message">Sua mensalidade de membro do %s precisa ser renovada.\n\nEssa taxa nos ajuda a manter a infraestrutura envolvida no funcionamento tdo app e a adicionar novos conteúdos para os usuários.</string>
+    <string name="payment_successful">Obrigado por nos ajudar! Você já pode usar o app normalmente!</string>
+    <string name="profile">Perfil</string>
+    <string name="read">Iniciar leitura</string>
+    <string name="renew">Renovar</string>
+    <string name="salutation">Olá %s!\nSeu acesso expirará em %s</string>
+    <string name="signUp"><u>Novo por aqui? Clique aqui para se increver!</u></string>
+    <string name="signUp_needInfo">Preenchar suas informações primeiro.</string>
+    <string name="user_email_changed">Email alterado com sucesso!</string>
+    <string name="book_content_load">Carregando conteúdo do livro…</string>
+    <string name="payment_item">Mensalidade de membro</string>
+</resources>

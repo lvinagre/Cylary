@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "1096953338312",
+    "firebase_url": "https://cylary.firebaseio.com",
+    "project_id": "cylary",
+    "storage_bucket": "cylary.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096953338312:android:d90ddb62501f10bc3608fd",
+        "android_client_info": {
+          "package_name": "com.cnvbv.cylary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1096953338312-0oob27qhetvcr5b9r91b4h02e3jmb4q0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQy4il0xJwN0RiIysOasUmOKaJ2zBUMZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1096953338312-0oob27qhetvcr5b9r91b4h02e3jmb4q0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

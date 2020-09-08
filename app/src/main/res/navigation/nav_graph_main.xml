@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_main"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.cnvbv.cylary.LoginFragment"
+        android:label="fragment_login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_tabFragment"
+            app:destination="@id/tabFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_paymentFragment"
+            app:destination="@id/paymentFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.cnvbv.cylary.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile" />
+    <fragment
+        android:id="@+id/tabFragment"
+        android:name="com.cnvbv.cylary.TabFragment"
+        android:label="fragment_tab"
+        tools:layout="@layout/fragment_tab">
+        <action
+            android:id="@+id/action_tabFragment_to_bookReadFragment"
+            app:destination="@id/bookReadFragment" />
+        <action
+            android:id="@+id/action_tabFragment_to_bookDetailsFragment"
+            app:destination="@id/bookDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/bookReadFragment"
+        android:name="com.cnvbv.cylary.BookReadFragment"
+        android:label="fragment_book_read"
+        tools:layout="@layout/fragment_book_read">
+        <argument
+            android:name="bookId"
+            app:argType="string" />
+        <argument
+            android:name="book"
+            app:argType="com.cnvbv.cylary.models.Book" />
+        <argument
+            android:name="bookmark"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/bookListFrament"
+        android:name="com.cnvbv.cylary.BookListFragment"
+        android:label="fragment_book_list"
+        tools:layout="@layout/fragment_book_list" />
+    <fragment
+        android:id="@+id/paymentFragment"
+        android:name="com.cnvbv.cylary.PaymentFragment"
+        android:label="fragment_payment"
+        tools:layout="@layout/fragment_payment" />
+    <fragment
+        android:id="@+id/bookDetailsFragment"
+        android:name="com.cnvbv.cylary.BookDetailsFragment"
+        android:label="fragment_book_details"
+        tools:layout="@layout/fragment_book_details">
+        <argument
+            android:name="bookId"
+            app:argType="string" />
+        <argument
+            android:name="book"
+            app:argType="com.cnvbv.cylary.models.Book" />
+        <argument
+            android:name="bookmark"
+            app:argType="string" />
+        <argument
+            android:name="bookCover"
+            app:argType="android.graphics.Bitmap" />
+        <action
+            android:id="@+id/action_bookDetailsFragment_to_bookReadFragment"
+            app:destination="@id/bookReadFragment"
+            app:popUpTo="@id/tabFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+</navigation>
