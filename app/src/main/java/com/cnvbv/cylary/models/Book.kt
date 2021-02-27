@@ -10,6 +10,7 @@ import kotlinx.android.parcel.Parcelize
 data class Book(
     val author: String = "",
     val chapters: MutableList<Chapter> = mutableListOf(),
+    val contentType: String = "PDF",
     val description: String = "",
     val number_of_pages: Int = 1,
     val publisher: String = "",

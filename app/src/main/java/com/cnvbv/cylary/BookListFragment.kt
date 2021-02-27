@@ -15,6 +15,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.cnvbv.cylary.databinding.CardBookBinding
 import com.cnvbv.cylary.databinding.CardBookCoverBinding
 import com.cnvbv.cylary.databinding.FragmentBookListBinding
@@ -135,9 +136,21 @@ class BookListFullAdapter(
         val bookId = bookListViewModel.bookList.toList()[position].first
 
         holder.binding.book = book
-        bookListViewModel.getBookCover(bookId, holder.itemView)
-            .placeholder(R.drawable.book_anim)
-            .into(holder.binding.cardBookCover)
+
+        bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
+            if (it.isSuccessful) {
+                Glide
+                    .with(holder.itemView.context)
+                    .load(it.result)
+                    .error(R.drawable.book_anim)
+                    .placeholder(R.drawable.book_anim)
+                    .into(holder.binding.cardBookCover)
+            } else {
+                holder.binding.cardBookCover.setImageDrawable(
+                    holder.itemView.context.getDrawable(R.drawable.book_anim)
+                )
+            }
+        }
 
         holder.binding.cardBookTags.text = book.tags.joinToString(", ")
 
@@ -147,7 +160,7 @@ class BookListFullAdapter(
                     TabFragmentDirections.actionTabFragmentToBookReadFragment(
                         bookId,
                         book,
-                        bookListViewModel.getBookBookmark(bookId)
+                        bookListViewModel.getBookBookmark(bookId, book.contentType)
                     )
                 )
         }
@@ -180,9 +193,23 @@ class BookListCoverAdapter(
         val bookId = bookListViewModel.bookList.toList()[position].first
 
         holder.binding.book = book
-        bookListViewModel.getBookCover(bookId, holder.itemView)
-            .placeholder(R.drawable.book_anim)
-            .into(holder.binding.cardBookCover)
+
+        bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
+            if (it.isSuccessful) {
+                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
+                Glide
+                    .with(holder.itemView.context)
+                    .load(it.result)
+                    .error(R.drawable.book_anim)
+                    .placeholder(R.drawable.book_anim)
+                    .into(holder.binding.cardBookCover)
+            } else {
+                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.FIT_XY
+                holder.binding.cardBookCover.setImageDrawable(
+                    holder.itemView.context.getDrawable(R.drawable.book_anim)
+                )
+            }
+        }
 
         holder.binding.bookCard.setOnClickListener {
             it.findNavController()
@@ -190,7 +217,7 @@ class BookListCoverAdapter(
                     TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
                         bookId,
                         book,
-                        bookListViewModel.getBookBookmark(bookId),
+                        bookListViewModel.getBookBookmark(bookId, book.contentType),
                         holder.binding.cardBookCover.drawable.toBitmap()
                     )
                 )

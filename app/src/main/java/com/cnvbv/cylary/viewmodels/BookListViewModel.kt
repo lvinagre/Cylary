@@ -1,13 +1,12 @@
 package com.cnvbv.cylary.viewmodels
 
-import android.view.View
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.cnvbv.cylary.models.Book
 import com.cnvbv.cylary.models.User
 import com.cnvbv.cylary.services.AuthService
 import com.cnvbv.cylary.services.DatabaseService
-import com.cnvbv.cylary.services.ImageService
+import com.cnvbv.cylary.services.StorageService
 
 class BookListViewModel : ViewModel() {
     var bookList: Map<String, Book>
@@ -55,12 +54,21 @@ class BookListViewModel : ViewModel() {
             }
     }
 
-    fun getBookBookmark(bookId: String): String =
-        user.value?.bookmarks?.get(bookId)
-            ?: "0${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}0"
+    fun getBookBookmark(bookId: String, contentType: String): String {
+        var bookmark: String
+        if (contentType != "PDF") {
+            bookmark = user.value?.bookmarks?.get(bookId)
+                ?: "0${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}0"
+        } else {
+            bookmark = user.value?.bookmarks?.get(bookId)
+                ?: "0"
+        }
+        return bookmark
+    }
 
-    fun getBookCover(bookId: String, view: View) =
-        ImageService.getBookCover(bookId, view)
+
+    fun getBookCover(bookId: String) =
+        StorageService.getBookCoverReference(bookId)
 
     fun updateBookList(filter: String) {
         originalBookList.value?.let {

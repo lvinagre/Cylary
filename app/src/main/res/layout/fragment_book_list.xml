@@ -70,6 +70,7 @@
                     android:hint="@string/book_search"
                     android:textColor="@color/secondary_text"
                     android:textSize="@dimen/text_default"
+                    android:inputType="text"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/book_list_view_change"
                     app:layout_constraintStart_toStartOf="parent"

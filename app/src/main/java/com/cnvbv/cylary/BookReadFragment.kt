@@ -13,10 +13,12 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.navArgs
+import com.bumptech.glide.Glide
 import com.cnvbv.cylary.databinding.FragmentBookReadBinding
 import com.cnvbv.cylary.models.Paragraph
 import com.cnvbv.cylary.utils.JustifyTextView
 import com.cnvbv.cylary.viewmodels.BookReadViewModel
+import com.github.barteksc.pdfviewer.util.FitPolicy
 import com.google.android.material.snackbar.Snackbar
 import kotlin.math.absoluteValue
 
@@ -38,57 +40,80 @@ class BookReadFragment : Fragment() {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = bookReadViewModel
 
-                // Control swipe on reader - check bookPageReader.setOnTouchListener
-                val swipeDistance: Float = resources.displayMetrics.widthPixels.toFloat() / 2
-                var swipeXInit: Float = 0f
-                var swipeXFinal: Float = 0f
-                var swipeYInit: Float = 0f
-                var swipeYFinal: Float = 0f
+                if (args.book.contentType != "PDF") {
+                    // Control swipe on reader - check bookPageReader.setOnTouchListener
+                    val swipeDistance: Float = resources.displayMetrics.widthPixels.toFloat() / 2
+                    var swipeXInit: Float = 0f
+                    var swipeXFinal: Float = 0f
+                    var swipeYInit: Float = 0f
+                    var swipeYFinal: Float = 0f
+
+                    bookPageReader.setOnTouchListener { v, event ->
+                        when (event.action) {
+                            MotionEvent.ACTION_DOWN -> {
+                                swipeXInit = event.x
+                                swipeYInit = event.y
+                                true
+                            }
+                            MotionEvent.ACTION_UP -> {
+                                swipeXFinal = event.x
+
+                                if ((swipeXFinal - swipeXInit).absoluteValue > swipeDistance) {
+                                    if (swipeXFinal > swipeXInit) {
+                                        bookReadViewModel.loadPage(false)
+                                    } else {
+                                        bookReadViewModel.loadPage(true)
+                                    }
+                                    bookPageReader.scrollTo(0, 0)
+                                }
+                                true
+                            }
+                            MotionEvent.ACTION_MOVE -> {
+                                swipeYFinal = event.y
+                                bookPageReader.smoothScrollBy(
+                                    0,
+                                    (swipeYFinal - swipeYInit).toInt().unaryMinus()
+                                )
+                                swipeYInit = swipeYFinal
+                                true
+                            }
+                            else -> true
+                        }
+                    }
+                }
 
                 bookReadViewModel.loadingBookContent.observe(viewLifecycleOwner, Observer {
                     if (!it) {
-                        changeReadingContent(
-                            bookReadChapterTitle,
-                            bookReadPageCounter,
-                            bookReadPageFooter,
-                            bookReadPageHeader,
-                            bookReadPageParagraphs
-                        )
+                        if (args.book.contentType != "PDF") {
+                            changeReadingContent(
+                                bookReadChapterTitle,
+                                bookReadPageCounter,
+                                bookReadPageFooter,
+                                bookReadPageHeader,
+                                bookReadPageParagraphs
+                            )
+                        } else {
+                            bookReadViewModel.bookFile?.let { book ->
+                                pdfReader.fromFile(book)
+                                    .autoSpacing(true)
+                                    .defaultPage(bookReadViewModel.currentPage)
+                                    .onPageChange { page, _ ->
+                                        bookReadViewModel.UpdateBookmark(page)
+
+                                        bookReadPageCounter.text = getString(
+                                            R.string.book_page_counter,
+                                            page + 1,
+                                            pdfReader.pageCount
+                                        )
+                                    }
+                                    .pageFling(true)
+                                    .pageSnap(true)
+                                    .swipeHorizontal(true)
+                                    .load()
+                            }
+                        }
                     }
                 })
-
-                bookPageReader.setOnTouchListener { v, event ->
-                    when (event.action) {
-                        MotionEvent.ACTION_DOWN -> {
-                            swipeXInit = event.x
-                            swipeYInit = event.y
-                            true
-                        }
-                        MotionEvent.ACTION_UP -> {
-                            swipeXFinal = event.x
-
-                            if ((swipeXFinal - swipeXInit).absoluteValue > swipeDistance) {
-                                if (swipeXFinal > swipeXInit) {
-                                    bookReadViewModel.loadPage(false)
-                                } else {
-                                    bookReadViewModel.loadPage(true)
-                                }
-                                bookPageReader.scrollTo(0, 0)
-                            }
-                            true
-                        }
-                        MotionEvent.ACTION_MOVE -> {
-                            swipeYFinal = event.y
-                            bookPageReader.smoothScrollBy(
-                                0,
-                                (swipeYFinal - swipeYInit).toInt().unaryMinus()
-                            )
-                            swipeYInit = swipeYFinal
-                            true
-                        }
-                        else -> true
-                    }
-                }
 
                 bookReadViewModel.userMessage.observe(viewLifecycleOwner, Observer {
                     if (!it.isNullOrEmpty())
@@ -153,12 +178,27 @@ class BookReadFragment : Fragment() {
                     val paragraph = LayoutInflater.from(this.context)
                         .inflate(R.layout.layout_paragraph_content_image, null) as ImageView
                     pageParagraphs.addView(paragraph)
-                    bookReadViewModel.loadParagraphImage(
-                        it.content.split(IMAGE_URL_PREFIX)[1],
-                        paragraph
-                    )
-                        .placeholder(R.drawable.book_anim)
-                        .into(paragraph)
+
+                    bookReadViewModel.getParagraphImage(
+                        it.content.split(IMAGE_URL_PREFIX)[1]
+                    ).downloadUrl.continueWith { imageUrl ->
+                        if (imageUrl.isSuccessful) {
+                            Glide
+                                .with(paragraph)
+                                .load(imageUrl.result)
+                                .placeholder(R.drawable.book_anim)
+                                .error(R.drawable.book_anim)
+                                .into(paragraph)
+                        } else {
+                            paragraph.setImageDrawable(
+                                context?.getDrawable(R.drawable.book_anim)
+                            )
+                        }
+                        if (it.footer.isNullOrEmpty())
+                            paragraph.updatePadding(
+                                bottom = resources.getDimension(R.dimen.margin_small).toInt()
+                            )
+                    }
                 } else {
                     val paragraph = LayoutInflater.from(this.context)
                         .inflate(R.layout.layout_paragraph_content, null) as JustifyTextView
@@ -184,10 +224,12 @@ class BookReadFragment : Fragment() {
     }
 
     private fun getCurrentChapterTitle(): String =
-        "${getString(
-            R.string.chapter,
-            (bookReadViewModel.currentChapter + 1).toString()
-        )} ${bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].title}"
+        "${
+            getString(
+                R.string.chapter,
+                (bookReadViewModel.currentChapter + 1).toString()
+            )
+        } ${bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].title}"
 
     private fun getCurrentPageFooter(): String =
         bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].footer

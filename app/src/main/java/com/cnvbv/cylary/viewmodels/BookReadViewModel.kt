@@ -1,6 +1,5 @@
 package com.cnvbv.cylary.viewmodels
 
-import android.view.View
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.cnvbv.cylary.models.Book
@@ -9,9 +8,11 @@ import com.cnvbv.cylary.models.Page
 import com.cnvbv.cylary.models.Paragraph
 import com.cnvbv.cylary.services.AuthService
 import com.cnvbv.cylary.services.DatabaseService
-import com.cnvbv.cylary.services.ImageService
+import com.cnvbv.cylary.services.StorageService
+import java.io.File
 
 class BookReadViewModel : ViewModel() {
+    var bookFile: File?
     var bookmarkUpdateFlag: MutableLiveData<Boolean>
     var currentChapter: Int
     var currentPage: Int
@@ -21,6 +22,7 @@ class BookReadViewModel : ViewModel() {
     var userMessage: MutableLiveData<String>
 
     init {
+        bookFile = null
         bookmarkUpdateFlag = MutableLiveData<Boolean>().apply { this.postValue(true) }
         currentChapter = 0
         currentPage = 0
@@ -32,11 +34,19 @@ class BookReadViewModel : ViewModel() {
 
     fun loadBook(bookId: String, book: Book, bookmark: String) {
         loadingBookContent.value = true
-        currentChapter = bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[0].toInt()
-        currentPage = bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[1].toInt()
         readingBook = book
         readingBookId = bookId
-        loadBookContent()
+        if (book.contentType != "PDF") {
+            currentChapter =
+                bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[0].toInt()
+            currentPage =
+                bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[1].toInt()
+            loadBookContent()
+        } else {
+            currentPage =
+                bookmark.toInt()
+            loadPdf()
+        }
     }
 
     fun loadBookContent() {
@@ -125,26 +135,22 @@ class BookReadViewModel : ViewModel() {
         if (next) {
             if (currentPage == readingBook.chapters[currentChapter].pages.size - 1) {
                 if (currentChapter != readingBook.chapters.size - 1) {
-                    bookmarkUpdateFlag.value = false
                     currentChapter += 1
                     currentPage = 0
                     UpdateBookmark()
                 }
             } else {
-                bookmarkUpdateFlag.value = false
                 currentPage += 1
                 UpdateBookmark()
             }
         } else {
             if (currentPage == 0) {
                 if (currentChapter != 0) {
-                    bookmarkUpdateFlag.value = false
                     currentChapter -= 1
                     currentPage = readingBook.chapters[currentChapter].pages.size - 1
                     UpdateBookmark()
                 }
             } else {
-                bookmarkUpdateFlag.value = false
                 currentPage -= 1
                 UpdateBookmark()
             }
@@ -152,13 +158,32 @@ class BookReadViewModel : ViewModel() {
         loadingBookContent.value = false
     }
 
-    fun loadParagraphImage(imageUrl: String, view: View) =
-        ImageService.getContentImage(readingBookId, imageUrl, view)
+    fun getParagraphImage(imageUrl: String) =
+        StorageService.getContentImageReference(readingBookId, imageUrl)
 
-    fun UpdateBookmark() =
+    fun loadPdf() {
+        bookFile = File.createTempFile(readingBookId, "pdf")
+        bookFile?.let { file ->
+            StorageService.getPdf(readingBookId)
+                .getFile(file)
+                .addOnSuccessListener {
+                    loadingBookContent.postValue(false)
+                }
+                .addOnFailureListener {
+                    userMessage.value = it.localizedMessage
+                    userMessage.postValue(null)
+                }
+        }
+    }
+
+    fun UpdateBookmark(page: Int? = null) {
+        bookmarkUpdateFlag.value = false
+
         DatabaseService.setUserBookmark(
             AuthService.getUserId(),
-            readingBookId to "${currentChapter}${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}${currentPage}"
+            readingBookId to
+                    (page?.toString()
+                        ?: "${currentChapter}${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}${currentPage}")
         )
             .addOnCompleteListener {
                 bookmarkUpdateFlag.postValue(true)
@@ -168,4 +193,6 @@ class BookReadViewModel : ViewModel() {
                 userMessage.value = it.localizedMessage
                 userMessage.postValue(null)
             }
+    }
+
 }

@@ -23,6 +23,7 @@
     <dimen name="margin_default">10dp</dimen>
     <dimen name="margin_increased">100dp</dimen>
     <dimen name="margin_small">5dp</dimen>
+    <dimen name="margin_xsmall">2dp</dimen>
     <dimen name="profile_icon_size">100dp</dimen>
     <dimen name="profile_salutation_text">16sp</dimen>
     <dimen name="text_default">16sp</dimen>

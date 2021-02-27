@@ -11,17 +11,20 @@
             type="com.cnvbv.cylary.viewmodels.BookReadViewModel" />
     </data>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:orientation="vertical"
-            android:visibility="@{safeUnbox(viewModel.loadingBookContent) ? View.VISIBLE : View.GONE}">
+            android:visibility="@{safeUnbox(viewModel.loadingBookContent) ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
@@ -33,7 +36,7 @@
                 android:textColor="@color/secondary_text"
                 android:textSize="@dimen/book_read_book_title_text" />
 
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/book_read_icon_size"
                 android:src="@drawable/book_anim" />
@@ -52,33 +55,30 @@
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/book_read_chapter_title_wrapper"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="@{!safeUnbox(viewModel.loadingBookContent) ? View.VISIBLE : View.GONE}">
+            android:layout_height="wrap_content"
+            android:background="@color/primary_light"
+            android:visibility="@{!safeUnbox(viewModel.loadingBookContent) ? View.VISIBLE : View.GONE}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/book_read_chapter_title_wrapper"
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/book_read_chapter_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/primary_light"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginHorizontal="@dimen/margin_small"
+                android:fontFamily="sans-serif"
+                android:textAlignment="center"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/book_read_chapter_text"
+                android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/book_read_bookmark_flag"/>
 
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/book_read_chapter_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/margin_small"
-                    android:fontFamily="sans-serif"
-                    android:textAlignment="center"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/book_read_chapter_text"
-                    android:textStyle="bold" />
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/book_read_bookmark_flag"
                 android:layout_width="@dimen/book_read_bookmark_flag"
                 android:layout_height="@dimen/book_read_bookmark_flag"
@@ -87,14 +87,35 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.github.barteksc.pdfviewer.PDFView
+            android:id="@+id/pdf_reader"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility='@{!safeUnbox(viewModel.loadingBookContent) &amp;&amp; viewModel.readingBook.contentType.equals("PDF") ? View.VISIBLE : View.GONE}'
+            app:layout_constraintBottom_toTopOf="@id/book_read_page_counter"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/book_read_chapter_title_wrapper" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility='@{!safeUnbox(viewModel.loadingBookContent) &amp;&amp; !viewModel.readingBook.contentType.equals("PDF") ? View.VISIBLE : View.GONE}'
+            app:layout_constraintBottom_toTopOf="@id/book_read_page_counter"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/book_read_chapter_title_wrapper">
+
             <androidx.core.widget.NestedScrollView
                 android:id="@+id/book_page_reader"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                app:layout_constraintBottom_toTopOf="@id/book_read_page_counter"
+                android:layout_height="match_parent"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/book_read_chapter_title_wrapper">
+                app:layout_constraintTop_toBottomOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -146,20 +167,21 @@
 
             </androidx.core.widget.NestedScrollView>
 
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/book_read_page_counter"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/primary_light"
-                android:fontFamily="sans-serif"
-                android:textAlignment="center"
-                android:textColor="@color/secondary_text"
-                android:textSize="@dimen/text_default"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </LinearLayout>
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/book_read_page_counter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary_light"
+            android:fontFamily="sans-serif"
+            android:textAlignment="center"
+            android:textColor="@color/secondary_text"
+            android:textSize="@dimen/text_default"
+            android:visibility="@{!safeUnbox(viewModel.loadingBookContent) ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
