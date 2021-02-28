@@ -8,7 +8,7 @@
 
         <variable
             name="book"
-            type="com.cnvbv.cylary.models.Book" />
+            type="com.lvinagre.cylary.models.Book" />
     </data>
 
     <androidx.cardview.widget.CardView

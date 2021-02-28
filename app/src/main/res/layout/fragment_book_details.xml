@@ -8,7 +8,7 @@
 
         <variable
             name="book"
-            type="com.cnvbv.cylary.models.Book" />
+            type="com.lvinagre.cylary.models.Book" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -42,7 +42,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <com.cnvbv.cylary.utils.JustifyTextView
+                <com.lvinagre.cylary.utils.JustifyTextView
                     android:id="@+id/book_details_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

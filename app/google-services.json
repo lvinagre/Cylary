@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1096953338312:android:d90ddb62501f10bc3608fd",
+        "mobilesdk_app_id": "1:1096953338312:android:c5033826fd6b00113608fd",
         "android_client_info": {
-          "package_name": "com.cnvbv.cylary"
+          "package_name": "com.lvinagre.cylary"
         }
       },
       "oauth_client": [

@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.cnvbv.cylary.viewmodels.BookReadViewModel" />
+            type="com.lvinagre.cylary.viewmodels.BookReadViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.cnvbv.cylary"
+        applicationId "com.lvinagre.cylary"
         minSdkVersion 21
         targetSdkVersion 29
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.cnvbv.cylary.LoginFragment"
+        android:name="com.lvinagre.cylary.LoginFragment"
         android:label="fragment_login"
         tools:layout="@layout/fragment_login">
         <action
@@ -21,12 +21,12 @@
     </fragment>
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.cnvbv.cylary.ProfileFragment"
+        android:name="com.lvinagre.cylary.ProfileFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
     <fragment
         android:id="@+id/tabFragment"
-        android:name="com.cnvbv.cylary.TabFragment"
+        android:name="com.lvinagre.cylary.TabFragment"
         android:label="fragment_tab"
         tools:layout="@layout/fragment_tab">
         <action
@@ -38,7 +38,7 @@
     </fragment>
     <fragment
         android:id="@+id/bookReadFragment"
-        android:name="com.cnvbv.cylary.BookReadFragment"
+        android:name="com.lvinagre.cylary.BookReadFragment"
         android:label="fragment_book_read"
         tools:layout="@layout/fragment_book_read">
         <argument
@@ -46,24 +46,24 @@
             app:argType="string" />
         <argument
             android:name="book"
-            app:argType="com.cnvbv.cylary.models.Book" />
+            app:argType="com.lvinagre.cylary.models.Book" />
         <argument
             android:name="bookmark"
             app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/bookListFrament"
-        android:name="com.cnvbv.cylary.BookListFragment"
+        android:name="com.lvinagre.cylary.BookListFragment"
         android:label="fragment_book_list"
         tools:layout="@layout/fragment_book_list" />
     <fragment
         android:id="@+id/paymentFragment"
-        android:name="com.cnvbv.cylary.PaymentFragment"
+        android:name="com.lvinagre.cylary.PaymentFragment"
         android:label="fragment_payment"
         tools:layout="@layout/fragment_payment" />
     <fragment
         android:id="@+id/bookDetailsFragment"
-        android:name="com.cnvbv.cylary.BookDetailsFragment"
+        android:name="com.lvinagre.cylary.BookDetailsFragment"
         android:label="fragment_book_details"
         tools:layout="@layout/fragment_book_details">
         <argument
@@ -71,7 +71,7 @@
             app:argType="string" />
         <argument
             android:name="book"
-            app:argType="com.cnvbv.cylary.models.Book" />
+            app:argType="com.lvinagre.cylary.models.Book" />
         <argument
             android:name="bookmark"
             app:argType="string" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.cnvbv.cylary">
+    package="com.lvinagre.cylary">
 
     <application
         android:allowBackup="true"
@@ -9,7 +9,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
-            android:name=".NavHostActivity"
+            android:name="com.lvinagre.cylary.NavHostActivity"
             android:label="@string/app_name"
             android:screenOrientation="portrait">
             <intent-filter>
