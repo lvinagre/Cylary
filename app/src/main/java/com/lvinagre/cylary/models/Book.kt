@@ -12,7 +12,7 @@ data class Book(
     val chapters: MutableList<Chapter> = mutableListOf(),
     val contentType: String = "PDF",
     val description: String = "",
-    val number_of_pages: Int = 1,
+    val numberOfPages: Int = 1,
     val publisher: String = "",
     val tags: MutableList<String> = mutableListOf(),
     val title: String = ""
@@ -20,10 +20,11 @@ data class Book(
     override fun toString(): String {
         return "Book(" +
                 "author=${author}, " +
+                "contentType=${contentType}, " +
                 "description=${description}, " +
-                "number_of_pages=${number_of_pages}, " +
+                "numberOfPages=${numberOfPages}, " +
                 "publisher=${publisher}, " +
-                "tags=$tags, " +
+                "tags=${tags}, " +
                 "title=${title}"
     }
 }

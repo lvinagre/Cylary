@@ -12,7 +12,7 @@ object DatabaseService {
     const val BOOK_ENABLED: String = "enabled"
     const val EPOCH: Int = 197001
     const val FIREBASE_LIBRARY_COLLECTION: String = "books"
-    const val FIREBASE_LIBRARY_CONTENT_COLLECTION: String = "books_contents"
+    const val FIREBASE_LIBRARY_CONTENT_COLLECTION: String = "booksContents"
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_COLLECTION: String = "chapters"
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_PAGE_COLLECTION: String = "pages"
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_PAGE_PARAGRAPH_COLLECTION: String = "paragraphs"

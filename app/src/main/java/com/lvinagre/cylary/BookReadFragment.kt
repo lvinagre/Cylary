@@ -141,7 +141,7 @@ class BookReadFragment : Fragment() {
         pageCounter.text = getString(
             R.string.book_page_counter,
             getCurrentPageRealNumber(),
-            bookReadViewModel.readingBook.number_of_pages
+            bookReadViewModel.readingBook.numberOfPages
         )
 
         getCurrentPageFooter().run {

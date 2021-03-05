@@ -127,7 +127,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginHorizontal="@dimen/margin_small"
                     android:fontFamily="sans-serif"
-                    android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher) + ` - ` + String.format(@string/book_pages, book.number_of_pages)}"
+                    android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher) + ` - ` + String.format(@string/book_pages, book.numberOfPages)}"
                     android:textAlignment="center"
                     android:textColor="@color/secondary_text"
                     android:textSize="@dimen/book_card_publisher_pages_text" />
