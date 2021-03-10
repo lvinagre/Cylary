@@ -11,10 +11,10 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
-import com.lvinagre.cylary.databinding.FragmentProfileBinding
-import com.lvinagre.cylary.services.AuthService
-import com.lvinagre.cylary.viewmodels.UserViewModel
 import com.google.android.material.snackbar.Snackbar
+import com.lvinagre.cylary.databinding.FragmentProfileBinding
+import com.lvinagre.cylary.utils.Preferences
+import com.lvinagre.cylary.viewmodels.UserViewModel
 import kotlinx.android.synthetic.main.dialog_email_change.view.*
 
 class ProfileFragment : Fragment() {
@@ -75,14 +75,14 @@ class ProfileFragment : Fragment() {
                 userViewModel.userMessage.observe(viewLifecycleOwner, Observer {
                     if (!it.isNullOrEmpty())
                         when (it) {
-                            AuthService.PASSWORD_RESET_EMAIL -> {
+                            Preferences.PASSWORD_RESET_EMAIL -> {
                                 Snackbar.make(
                                     requireView(),
                                     getString(R.string.password_reset_email),
                                     Snackbar.LENGTH_LONG
                                 ).show()
                             }
-                            AuthService.USER_EMAIL_CHANGED -> {
+                            Preferences.USER_EMAIL_CHANGED -> {
                                 Snackbar.make(
                                     requireView(),
                                     getString(R.string.user_email_changed),

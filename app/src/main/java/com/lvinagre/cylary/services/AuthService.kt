@@ -9,9 +9,6 @@ import com.google.firebase.auth.FirebaseAuth
  */
 object AuthService {
 
-    const val PASSWORD_RESET_EMAIL: String = "PASSWORD_RESET_EMAIL"
-    const val USER_EMAIL_CHANGED: String = "USER_EMAIL_CHANGED"
-
     fun authWithEmailPassword(username: String, password: String): Task<AuthResult> =
         FirebaseAuth.getInstance().signInWithEmailAndPassword(username, password)
 

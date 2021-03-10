@@ -2,6 +2,7 @@ package com.lvinagre.cylary.services
 
 import android.content.Context
 import android.content.Intent
+import com.lvinagre.cylary.utils.Preferences
 import com.paypal.android.sdk.payments.PayPalConfiguration
 import com.paypal.android.sdk.payments.PayPalPayment
 import com.paypal.android.sdk.payments.PayPalService
@@ -11,9 +12,6 @@ import com.paypal.android.sdk.payments.PaymentActivity
  * Object to process payments with PayPal
  */
 object PaymentService {
-
-    const val FEE_VALUE: Int = 20
-    private const val FEE_CURRENCY: String = "BRL"
 
     private val paypalConfig: PayPalConfiguration = PayPalConfiguration()
         .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
@@ -28,8 +26,8 @@ object PaymentService {
 
     fun getPaymentIntent(itemDescription: String, context: Context): Intent {
         val paypalPayment = PayPalPayment(
-            FEE_VALUE.toBigDecimal(),
-            FEE_CURRENCY,
+            Preferences.FEE_VALUE.toBigDecimal(),
+            Preferences.FEE_CURRENCY,
             itemDescription,
             PayPalPayment.PAYMENT_INTENT_SALE
         )

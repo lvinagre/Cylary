@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.lvinagre.cylary.models.User
 import com.lvinagre.cylary.services.AuthService
 import com.lvinagre.cylary.services.DatabaseService
+import com.lvinagre.cylary.utils.Preferences
 import java.util.*
 
 class UserViewModel : ViewModel() {
@@ -54,7 +55,7 @@ class UserViewModel : ViewModel() {
 
         AuthService.createWithEmailPassword(email, password)
             .addOnSuccessListener {
-                DatabaseService.setUserExpire(AuthService.getUserId(), DatabaseService.EPOCH)
+                DatabaseService.setUserExpire(AuthService.getUserId(), Preferences.EPOCH)
                     .addOnCompleteListener {
                         signInProgress.value = true
                         isUserSignedIn()
@@ -120,7 +121,7 @@ class UserViewModel : ViewModel() {
     fun updateUserEmail(email: String) =
         AuthService.updateUserEmail(email)
             .addOnSuccessListener {
-                userMessage.value = AuthService.USER_EMAIL_CHANGED
+                userMessage.value = Preferences.USER_EMAIL_CHANGED
                 userMessage.value = null
                 userSignOut()
             }
@@ -132,7 +133,7 @@ class UserViewModel : ViewModel() {
     fun userPasswordReset(email: String) =
         AuthService.userResetPassword(email)
             .addOnSuccessListener {
-                userMessage.value = AuthService.PASSWORD_RESET_EMAIL
+                userMessage.value = Preferences.PASSWORD_RESET_EMAIL
                 userMessage.value = null
                 userSignOut()
             }

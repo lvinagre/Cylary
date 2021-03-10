@@ -11,10 +11,11 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.FragmentPaymentBinding
 import com.lvinagre.cylary.services.PaymentService
+import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.UserViewModel
-import com.google.android.material.snackbar.Snackbar
 import com.paypal.android.sdk.payments.PayPalConfiguration
 import com.paypal.android.sdk.payments.PaymentActivity
 import com.paypal.android.sdk.payments.PaymentConfirmation
@@ -87,8 +88,8 @@ class PaymentFragment : Fragment() {
                 data?.getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION)
             if (confirm != null && confirm.environment == PayPalConfiguration.ENVIRONMENT_SANDBOX
                 && confirm.payment.amountAsLocalizedString.reversed()
-                    .substring(3, 3 + PaymentService.FEE_VALUE.toString().length)
-                    .reversed() == PaymentService.FEE_VALUE.toString()
+                    .substring(3, 3 + Preferences.FEE_VALUE.toString().length)
+                    .reversed() == Preferences.FEE_VALUE.toString()
             ) {
                 userViewModel.renewUserExpire()
             } else {

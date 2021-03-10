@@ -21,9 +21,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.CardBookBinding
 import com.lvinagre.cylary.databinding.CardBookCoverBinding
 import com.lvinagre.cylary.databinding.FragmentBookListBinding
+import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.BookListViewModel
-
-private const val SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE: String = "BOOK_LIST_GRID_VIEW_SIZE"
 
 class BookListFragment : Fragment() {
 
@@ -42,11 +41,11 @@ class BookListFragment : Fragment() {
                 bookListViewModel.getUser()
 
                 context?.getSharedPreferences(
-                    getString(R.string.shared_prefs),
+                    Preferences.SHARED_PREFS,
                     Context.MODE_PRIVATE
                 )?.let { sharedPrefs ->
                     (bookListRecyclerView.layoutManager as GridLayoutManager).spanCount =
-                        sharedPrefs.getInt(SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
+                        sharedPrefs.getInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
 
                     if ((bookListRecyclerView.layoutManager as GridLayoutManager).spanCount > 1) {
                         bookListViewChangeIcon.setImageResource(R.drawable.single_column_list_view)
@@ -75,11 +74,11 @@ class BookListFragment : Fragment() {
                                 (bookListRecyclerView.adapter as BookListFullAdapter).notifyDataSetChanged()
                         })
                         context?.getSharedPreferences(
-                            getString(R.string.shared_prefs),
+                            Preferences.SHARED_PREFS,
                             Context.MODE_PRIVATE
                         )?.let {
                             it.edit {
-                                this.putInt(SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
+                                this.putInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
                             }
                         }
                     } else {
@@ -91,11 +90,11 @@ class BookListFragment : Fragment() {
                                 (bookListRecyclerView.adapter as BookListCoverAdapter).notifyDataSetChanged()
                         })
                         context?.getSharedPreferences(
-                            getString(R.string.shared_prefs),
+                            Preferences.SHARED_PREFS,
                             Context.MODE_PRIVATE
                         )?.let {
                             it.edit {
-                                this.putInt(SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 2)
+                                this.putInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 2)
                             }
                         }
                     }

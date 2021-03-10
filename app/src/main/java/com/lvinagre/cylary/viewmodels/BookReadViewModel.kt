@@ -9,6 +9,7 @@ import com.lvinagre.cylary.models.Paragraph
 import com.lvinagre.cylary.services.AuthService
 import com.lvinagre.cylary.services.DatabaseService
 import com.lvinagre.cylary.services.StorageService
+import com.lvinagre.cylary.utils.Preferences
 import java.io.File
 
 class BookReadViewModel : ViewModel() {
@@ -38,9 +39,9 @@ class BookReadViewModel : ViewModel() {
         readingBookId = bookId
         if (book.contentType != "PDF") {
             currentChapter =
-                bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[0].toInt()
+                bookmark.split(Preferences.FIREBASE_USER_BOOKMARK_DELIMITER)[0].toInt()
             currentPage =
-                bookmark.split(DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER)[1].toInt()
+                bookmark.split(Preferences.FIREBASE_USER_BOOKMARK_DELIMITER)[1].toInt()
             loadBookContent()
         } else {
             currentPage =
@@ -183,7 +184,7 @@ class BookReadViewModel : ViewModel() {
             AuthService.getUserId(),
             readingBookId to
                     (page?.toString()
-                        ?: "${currentChapter}${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}${currentPage}")
+                        ?: "${currentChapter}${Preferences.FIREBASE_USER_BOOKMARK_DELIMITER}${currentPage}")
         )
             .addOnCompleteListener {
                 bookmarkUpdateFlag.postValue(true)

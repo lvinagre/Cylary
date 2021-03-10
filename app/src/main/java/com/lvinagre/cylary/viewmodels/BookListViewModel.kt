@@ -7,6 +7,7 @@ import com.lvinagre.cylary.models.User
 import com.lvinagre.cylary.services.AuthService
 import com.lvinagre.cylary.services.DatabaseService
 import com.lvinagre.cylary.services.StorageService
+import com.lvinagre.cylary.utils.Preferences
 
 class BookListViewModel : ViewModel() {
     var bookList: Map<String, Book>
@@ -58,7 +59,7 @@ class BookListViewModel : ViewModel() {
         var bookmark: String
         if (contentType != "PDF") {
             bookmark = user.value?.bookmarks?.get(bookId)
-                ?: "0${DatabaseService.FIREBASE_USER_BOOKMARK_DELIMITER}0"
+                ?: "0${Preferences.FIREBASE_USER_BOOKMARK_DELIMITER}0"
         } else {
             bookmark = user.value?.bookmarks?.get(bookId)
                 ?: "0"

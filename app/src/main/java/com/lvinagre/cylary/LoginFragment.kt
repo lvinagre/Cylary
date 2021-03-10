@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.FragmentLoginBinding
 import com.lvinagre.cylary.services.AuthService
+import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.UserViewModel
 
 class LoginFragment : Fragment() {
@@ -87,7 +88,7 @@ class LoginFragment : Fragment() {
                 userViewModel.userMessage.observe(viewLifecycleOwner, Observer {
                     if (!it.isNullOrEmpty())
                         when (it) {
-                            AuthService.PASSWORD_RESET_EMAIL -> {
+                            Preferences.PASSWORD_RESET_EMAIL -> {
                                 Snackbar.make(
                                     requireView(),
                                     getString(R.string.password_reset_email),

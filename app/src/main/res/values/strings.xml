@@ -32,7 +32,6 @@
     <string name="read">Read</string>
     <string name="renew">Renew</string>
     <string name="salutation">Hello %s!\nYour account will expire on %s</string>
-    <string name="shared_prefs" translatable="false">APP_SHARED_PREFS</string>
     <string name="signUp"><u>New to the app? Click here to sign up!</u></string>
     <string name="signUp_needInfo">Please fill your information first.</string>
     <string name="user_email_changed">Email successfully changed!</string>

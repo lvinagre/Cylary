@@ -15,14 +15,13 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
+import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.FragmentBookReadBinding
 import com.lvinagre.cylary.models.Paragraph
 import com.lvinagre.cylary.utils.JustifyTextView
+import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.BookReadViewModel
-import com.google.android.material.snackbar.Snackbar
 import kotlin.math.absoluteValue
-
-private const val IMAGE_URL_PREFIX = "imageUrl!"
 
 class BookReadFragment : Fragment() {
 
@@ -169,18 +168,26 @@ class BookReadFragment : Fragment() {
             if (it.header.isNotEmpty()) {
                 val header =
                     LayoutInflater.from(this.context)
-                        .inflate(R.layout.layout_paragraph_header, pageParagraphs, false) as JustifyTextView
+                        .inflate(
+                            R.layout.layout_paragraph_header,
+                            pageParagraphs,
+                            false
+                        ) as JustifyTextView
                 pageParagraphs.addView(header)
                 header.text = it.header
             }
             if (it.content.isNotEmpty()) {
-                if (it.content.startsWith(IMAGE_URL_PREFIX, true)) {
+                if (it.content.startsWith(Preferences.IMAGE_URL_PREFIX, true)) {
                     val paragraph = LayoutInflater.from(this.context)
-                        .inflate(R.layout.layout_paragraph_content_image, pageParagraphs, false) as ImageView
+                        .inflate(
+                            R.layout.layout_paragraph_content_image,
+                            pageParagraphs,
+                            false
+                        ) as ImageView
                     pageParagraphs.addView(paragraph)
 
                     bookReadViewModel.getParagraphImage(
-                        it.content.split(IMAGE_URL_PREFIX)[1]
+                        it.content.split(Preferences.IMAGE_URL_PREFIX)[1]
                     ).downloadUrl.continueWith { imageUrl ->
                         if (imageUrl.isSuccessful) {
                             Glide
@@ -190,7 +197,7 @@ class BookReadFragment : Fragment() {
                                 .error(R.drawable.book_anim)
                                 .into(paragraph)
                         } else {
-                            context?.let {ctx ->
+                            context?.let { ctx ->
                                 paragraph.setImageDrawable(
                                     ContextCompat.getDrawable(ctx, R.drawable.book_anim)
                                 )
@@ -203,7 +210,11 @@ class BookReadFragment : Fragment() {
                     }
                 } else {
                     val paragraph = LayoutInflater.from(this.context)
-                        .inflate(R.layout.layout_paragraph_content, pageParagraphs, false) as JustifyTextView
+                        .inflate(
+                            R.layout.layout_paragraph_content,
+                            pageParagraphs,
+                            false
+                        ) as JustifyTextView
                     pageParagraphs.addView(paragraph)
                     paragraph.text = it.content
                     if (it.footer.isEmpty())
@@ -214,7 +225,11 @@ class BookReadFragment : Fragment() {
             }
             if (it.footer.isNotEmpty()) {
                 val footer = LayoutInflater.from(this.context)
-                    .inflate(R.layout.layout_paragraph_footer, pageParagraphs, false) as JustifyTextView
+                    .inflate(
+                        R.layout.layout_paragraph_footer,
+                        pageParagraphs,
+                        false
+                    ) as JustifyTextView
                 pageParagraphs.addView(footer)
                 footer.text = it.footer
                 footer.updatePadding(
