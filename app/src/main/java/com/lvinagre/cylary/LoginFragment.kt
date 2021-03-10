@@ -9,10 +9,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.FragmentLoginBinding
 import com.lvinagre.cylary.services.AuthService
 import com.lvinagre.cylary.viewmodels.UserViewModel
-import com.google.android.material.snackbar.Snackbar
 
 class LoginFragment : Fragment() {
 
@@ -61,6 +61,8 @@ class LoginFragment : Fragment() {
 
                 userViewModel.isSignedIn.observe(viewLifecycleOwner, Observer {
                     if (it) {
+                        // TODO: This block should take place when payments are to be enabled
+                        /*
                         if (!userViewModel.isUserExpired()) {
                             if (findNavController().previousBackStackEntry == null) {
                                 findNavController()
@@ -71,6 +73,13 @@ class LoginFragment : Fragment() {
                         } else {
                             findNavController()
                                 .navigate(LoginFragmentDirections.actionLoginFragmentToPaymentFragment())
+                        }
+                         */
+                        if (findNavController().previousBackStackEntry == null) {
+                            findNavController()
+                                .navigate(LoginFragmentDirections.actionLoginFragmentToTabFragment())
+                        } else {
+                            findNavController().popBackStack()
                         }
                     }
                 })
