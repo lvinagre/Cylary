@@ -18,5 +18,8 @@ object Preferences {
     const val PASSWORD_RESET_EMAIL: String = "PASSWORD_RESET_EMAIL"
     const val SHARED_PREFS: String = "APP_SHARED_PREFS"
     const val SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE: String = "BOOK_LIST_GRID_VIEW_SIZE"
+    const val UNITY_AD_PER_PAGES: Int = 5
+    const val UNITY_ID: String = "4045061"
+    const val UNITY_PLACEMENT: String = "rewardedVideo"
     const val USER_EMAIL_CHANGED: String = "USER_EMAIL_CHANGED"
 }

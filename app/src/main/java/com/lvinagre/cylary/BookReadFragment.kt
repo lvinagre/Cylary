@@ -21,6 +21,8 @@ import com.lvinagre.cylary.models.Paragraph
 import com.lvinagre.cylary.utils.JustifyTextView
 import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.BookReadViewModel
+import com.unity3d.ads.IUnityAdsListener
+import com.unity3d.ads.UnityAds
 import kotlin.math.absoluteValue
 
 class BookReadFragment : Fragment() {
@@ -33,6 +35,10 @@ class BookReadFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        val unityAdsListener = UnityAdsListener()
+        UnityAds.addListener(unityAdsListener)
+        UnityAds.initialize(context, Preferences.UNITY_ID)
+
         val binding = FragmentBookReadBinding
             .inflate(inflater, container, false)
             .apply {
@@ -60,8 +66,10 @@ class BookReadFragment : Fragment() {
                                 if ((swipeXFinal - swipeXInit).absoluteValue > swipeDistance) {
                                     if (swipeXFinal > swipeXInit) {
                                         bookReadViewModel.loadPage(false)
+                                        displayRewardedVideoAd()
                                     } else {
                                         bookReadViewModel.loadPage(true)
+                                        displayRewardedVideoAd()
                                     }
                                     bookPageReader.scrollTo(0, 0)
                                 }
@@ -257,9 +265,44 @@ class BookReadFragment : Fragment() {
             .map { chapter -> chapter.pages.size }
             .sum() + bookReadViewModel.currentPage + 1)
 
-    fun getCurrentPageHeader(): String =
+    private fun getCurrentPageHeader(): String =
         bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].header
 
     private fun getCurrentPageParagraphs(): MutableList<Paragraph> =
         bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].paragraphs
+
+    private fun displayRewardedVideoAd() {
+        if (UnityAds.isReady(Preferences.UNITY_PLACEMENT)
+            && getCurrentPageRealNumber() % Preferences.UNITY_AD_PER_PAGES == 0
+        ) {
+            UnityAds.show(activity, Preferences.UNITY_PLACEMENT);
+        }
+    }
+
+    inner class UnityAdsListener : IUnityAdsListener {
+        override fun onUnityAdsReady(p0: String?) {
+            // Do nothing.
+            // Implement functionality for an ad being ready to show.
+        }
+
+        override fun onUnityAdsStart(p0: String?) {
+            // Do nothing.
+            // Implement functionality for a user starting to watch an ad.
+        }
+
+        override fun onUnityAdsFinish(p0: String?, p1: UnityAds.FinishState?) {
+            // Do nothing
+            // Implement conditional logic for each ad completion status
+        }
+
+        override fun onUnityAdsError(p0: UnityAds.UnityAdsError?, p1: String?) {
+            p1?.let {
+                Snackbar.make(
+                    requireView(),
+                    it,
+                    Snackbar.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
 }
