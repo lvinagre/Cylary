@@ -11,7 +11,6 @@ import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.FragmentLoginBinding
-import com.lvinagre.cylary.services.AuthService
 import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.UserViewModel
 
@@ -29,6 +28,8 @@ class LoginFragment : Fragment() {
             .apply {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = userViewModel
+
+                userViewModel.isUserSignedIn()
 
                 loginLogin.setOnClickListener {
                     userViewModel.authWithUserPassword(
@@ -121,8 +122,6 @@ class LoginFragment : Fragment() {
                             _password.toString()
                         )
                 }
-
-                userViewModel.isUserSignedIn()
             }
         return binding.root
     }

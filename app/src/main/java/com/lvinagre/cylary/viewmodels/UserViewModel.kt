@@ -1,6 +1,7 @@
 package com.lvinagre.cylary.viewmodels
 
 import android.util.Patterns
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.lvinagre.cylary.models.User
@@ -11,89 +12,111 @@ import java.util.*
 
 class UserViewModel : ViewModel() {
 
-    var user: MutableLiveData<User>
-    var isSignedIn: MutableLiveData<Boolean>
-    var renewCompleted: MutableLiveData<Boolean>
-    var signInProgress: MutableLiveData<Boolean>
-    var userMessage: MutableLiveData<String>
+    private val _user = MutableLiveData<User>()
+    val user: LiveData<User>
+        get() = _user
+
+    private val _isSignedIn = MutableLiveData<Boolean>()
+    val isSignedIn: LiveData<Boolean>
+        get() = _isSignedIn
+
+    private val _renewCompleted = MutableLiveData<Boolean>()
+    val renewCompleted: LiveData<Boolean>
+        get() = _renewCompleted
+
+    private val _signInProgress = MutableLiveData<Boolean>()
+    val signInProgress: LiveData<Boolean>
+        get() = _signInProgress
+
+    private val _userMessage = MutableLiveData<String>()
+    val userMessage: LiveData<String>
+        get() = _userMessage
 
     init {
-        user = MutableLiveData<User>().apply { this.value = User() }
-        isSignedIn = MutableLiveData<Boolean>()
-        renewCompleted = MutableLiveData<Boolean>().apply { this.value = false }
-        signInProgress = MutableLiveData<Boolean>().apply { this.value = true }
-        userMessage = MutableLiveData<String>()
+        _user.value = User()
+        _isSignedIn.value = false
+        _renewCompleted.value = false
+        _signInProgress.value = true
     }
 
     fun authWithUserPassword(email: String, password: String) {
-        signInProgress.value = true
-        userMessage.value = null
+        _signInProgress.value = true
+        _userMessage.value = null
 
         AuthService.authWithEmailPassword(email, password)
             .addOnSuccessListener {
                 DatabaseService.getUser(AuthService.getUserId())
                     .addOnSuccessListener {
-                        user.value = it.toObject(User::class.java)
-                        isSignedIn.value = true
-                        signInProgress.postValue(false)
+                        _user.value = it.toObject(User::class.java)
+                        _isSignedIn.value = true
+                        _signInProgress.postValue(false)
                     }
                     .addOnFailureListener {
-                        userMessage.value = it.localizedMessage
-                        userMessage.postValue(null)
+                        _userMessage.value = it.localizedMessage
+                        _userMessage.postValue(null)
                         userSignOut()
                     }
             }
             .addOnFailureListener {
-                userMessage.value = it.localizedMessage
-                userMessage.postValue(null)
-                signInProgress.postValue(false)
+                _userMessage.value = it.localizedMessage
+                _userMessage.postValue(null)
+                _signInProgress.postValue(false)
             }
     }
 
     fun createWithUserPassword(email: String, password: String) {
-        userMessage.value = null
+        _signInProgress.value = true
+        _userMessage.value = null
 
         AuthService.createWithEmailPassword(email, password)
             .addOnSuccessListener {
                 DatabaseService.setUserExpire(AuthService.getUserId(), Preferences.EPOCH)
                     .addOnCompleteListener {
-                        signInProgress.value = true
                         isUserSignedIn()
                     }
                     .addOnFailureListener {
-                        userMessage.value = it.localizedMessage
-                        userMessage.postValue(null)
+                        _userMessage.value = it.localizedMessage
+                        _userMessage.postValue(null)
                     }
             }
             .addOnFailureListener {
-                userMessage.value = it.localizedMessage
-                userMessage.postValue(null)
+                _userMessage.value = it.localizedMessage
+                _userMessage.postValue(null)
+                _signInProgress.postValue(false)
             }
     }
 
     fun getUserEmail(): String = AuthService.getUserEmail()
 
     fun isUserExpired(): Boolean =
-        user.value!!.expireDate < "${Calendar.getInstance().get(Calendar.YEAR)}${String.format(
-            "%02d",
-            Calendar.getInstance().get(Calendar.MONTH) + 1
-        )}".toInt()
+        _user.value!!.expireDate < "${Calendar.getInstance().get(Calendar.YEAR)}${
+            String.format(
+                "%02d",
+                Calendar.getInstance().get(Calendar.MONTH).plus(1)
+            )
+        }".toInt()
 
     fun isUserSignedIn() {
         if (AuthService.isUserSignedIn()) {
             DatabaseService.getUser(AuthService.getUserId())
                 .addOnSuccessListener {
-                    user.value = it.toObject(User::class.java)
-                    isSignedIn.postValue(true)
-                    signInProgress.postValue(false)
+                    if (it.exists()) {
+                        _user.value = it.toObject(User::class.java)
+                        _isSignedIn.postValue(true)
+                        _signInProgress.postValue(false)
+                        //TODO: This should be removed when payments are to be enabled
+                        renewUserExpire()
+                    } else {
+                        userSignOut()
+                    }
                 }
                 .addOnFailureListener {
-                    userMessage.value = it.localizedMessage
-                    userMessage.postValue(null)
+                    _userMessage.value = it.localizedMessage
+                    _userMessage.postValue(null)
                     userSignOut()
                 }
         } else {
-            signInProgress.value = false
+            _signInProgress.value = false
         }
     }
 
@@ -101,51 +124,53 @@ class UserViewModel : ViewModel() {
         validEmail(email) && validPassword(password)
 
     fun renewUserExpire() {
-        val newExpire = "${Calendar.getInstance().get(Calendar.YEAR)}${String.format(
-            "%02d",
-            Calendar.getInstance().get(Calendar.MONTH) + 2
-        )}".toInt()
+        val newExpire = "${Calendar.getInstance().get(Calendar.YEAR)}${
+            String.format(
+                "%02d",
+                Calendar.getInstance().get(Calendar.MONTH) + 2
+            )
+        }".toInt()
 
         DatabaseService.setUserExpire(AuthService.getUserId(), newExpire)
             .addOnCompleteListener {
-                user.value!!.expireDate = newExpire
-                renewCompleted.value = true
-                renewCompleted.postValue(false)
+                _user.value!!.expireDate = newExpire
+                _renewCompleted.value = true
+                _renewCompleted.postValue(false)
             }
             .addOnFailureListener {
-                userMessage.value = it.localizedMessage
-                userMessage.postValue(null)
+                _userMessage.value = it.localizedMessage
+                _userMessage.postValue(null)
             }
     }
 
     fun updateUserEmail(email: String) =
         AuthService.updateUserEmail(email)
             .addOnSuccessListener {
-                userMessage.value = Preferences.USER_EMAIL_CHANGED
-                userMessage.value = null
+                _userMessage.value = Preferences.USER_EMAIL_CHANGED
+                _userMessage.value = null
                 userSignOut()
             }
             .addOnFailureListener {
-                userMessage.value = it.localizedMessage
-                userMessage.value = null
+                _userMessage.value = it.localizedMessage
+                _userMessage.value = null
             }
 
     fun userPasswordReset(email: String) =
         AuthService.userResetPassword(email)
             .addOnSuccessListener {
-                userMessage.value = Preferences.PASSWORD_RESET_EMAIL
-                userMessage.value = null
+                _userMessage.value = Preferences.PASSWORD_RESET_EMAIL
+                _userMessage.value = null
                 userSignOut()
             }
             .addOnFailureListener {
-                userMessage.value = it.localizedMessage
-                userMessage.value = null
+                _userMessage.value = it.localizedMessage
+                _userMessage.value = null
             }
 
     fun userSignOut() {
         AuthService.userSignOut()
-        isSignedIn.value = false
-        signInProgress.value = false
+        _isSignedIn.value = false
+        _signInProgress.value = false
     }
 
     fun validEmail(email: String): Boolean =

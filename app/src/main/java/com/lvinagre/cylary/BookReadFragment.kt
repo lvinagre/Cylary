@@ -37,13 +37,15 @@ class BookReadFragment : Fragment() {
     ): View? {
         val unityAdsListener = UnityAdsListener()
         UnityAds.addListener(unityAdsListener)
-        UnityAds.initialize(context, Preferences.UNITY_ID)
+        UnityAds.initialize(context, Preferences.UNITY_ID, true)
 
         val binding = FragmentBookReadBinding
             .inflate(inflater, container, false)
             .apply {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = bookReadViewModel
+
+                bookReadViewModel.loadBook(args.bookId, args.book, args.bookmark)
 
                 if (args.book.contentType != "PDF") {
                     // Control swipe on reader - check bookPageReader.setOnTouchListener
@@ -100,12 +102,12 @@ class BookReadFragment : Fragment() {
                                 bookReadPageParagraphs
                             )
                         } else {
-                            bookReadViewModel.bookFile?.let { book ->
+                            bookReadViewModel.bookFile.value?.let { book ->
                                 pdfReader.fromFile(book)
                                     .autoSpacing(true)
-                                    .defaultPage(bookReadViewModel.currentPage)
+                                    .defaultPage(bookReadViewModel.currentPage.value!!)
                                     .onPageChange { page, _ ->
-                                        bookReadViewModel.UpdateBookmark(page)
+                                        bookReadViewModel.updateBookmark(page)
 
                                         bookReadPageCounter.text = getString(
                                             R.string.book_page_counter,
@@ -122,6 +124,7 @@ class BookReadFragment : Fragment() {
                     }
                 })
 
+                // TODO: Should pop back on error loading content
                 bookReadViewModel.userMessage.observe(viewLifecycleOwner, Observer {
                     if (!it.isNullOrEmpty())
                         Snackbar.make(
@@ -130,8 +133,6 @@ class BookReadFragment : Fragment() {
                             Snackbar.LENGTH_LONG
                         ).show()
                 })
-
-                bookReadViewModel.loadBook(args.bookId, args.book, args.bookmark)
             }
         return binding.root
     }
@@ -148,7 +149,7 @@ class BookReadFragment : Fragment() {
         pageCounter.text = getString(
             R.string.book_page_counter,
             getCurrentPageRealNumber(),
-            bookReadViewModel.readingBook.numberOfPages
+            bookReadViewModel.readingBook.value!!.numberOfPages
         )
 
         getCurrentPageFooter().run {
@@ -252,24 +253,26 @@ class BookReadFragment : Fragment() {
         "${
             getString(
                 R.string.chapter,
-                (bookReadViewModel.currentChapter + 1).toString()
+                bookReadViewModel.currentChapter.value!!.plus(1).toString()
             )
-        } ${bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].title}"
+        } ${
+            bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].title
+        }"
 
     private fun getCurrentPageFooter(): String =
-        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].footer
+        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].footer
 
     private fun getCurrentPageRealNumber(): Int =
-        (bookReadViewModel.readingBook.chapters
-            .filterIndexed { index, _ -> index < bookReadViewModel.currentChapter }
+        (bookReadViewModel.readingBook.value!!.chapters
+            .filterIndexed { index, _ -> index < bookReadViewModel.currentChapter.value!! }
             .map { chapter -> chapter.pages.size }
-            .sum() + bookReadViewModel.currentPage + 1)
+            .sum() + bookReadViewModel.currentPage.value!! + 1)
 
     private fun getCurrentPageHeader(): String =
-        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].header
+        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].header
 
     private fun getCurrentPageParagraphs(): MutableList<Paragraph> =
-        bookReadViewModel.readingBook.chapters[bookReadViewModel.currentChapter].pages[bookReadViewModel.currentPage].paragraphs
+        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].paragraphs
 
     private fun displayRewardedVideoAd() {
         if (UnityAds.isReady(Preferences.UNITY_PLACEMENT)

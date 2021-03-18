@@ -39,65 +39,29 @@ class BookListFragment : Fragment() {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = bookListViewModel
                 bookListViewModel.getUser()
+                bookListViewModel.getBooks()
+
+                bookListViewModel.loadingBooks.observe(viewLifecycleOwner, Observer {
+                    if (!it)
+                        bookListRecyclerView.adapter?.notifyDataSetChanged()
+                })
 
                 context?.getSharedPreferences(
                     Preferences.SHARED_PREFS,
                     Context.MODE_PRIVATE
                 )?.let { sharedPrefs ->
-                    (bookListRecyclerView.layoutManager as GridLayoutManager).spanCount =
-                        sharedPrefs.getInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
-
-                    if ((bookListRecyclerView.layoutManager as GridLayoutManager).spanCount > 1) {
-                        bookListViewChangeIcon.setImageResource(R.drawable.single_column_list_view)
-                        bookListRecyclerView.adapter = BookListCoverAdapter(bookListViewModel)
-                        bookListViewModel.loadingBooks.observe(viewLifecycleOwner, Observer {
-                            if (!it)
-                                (bookListRecyclerView.adapter as BookListCoverAdapter).notifyDataSetChanged()
-                        })
-                    } else {
-                        bookListViewChangeIcon.setImageResource(R.drawable.two_column_list_view)
-                        bookListRecyclerView.adapter = BookListFullAdapter(bookListViewModel)
-                        bookListViewModel.loadingBooks.observe(viewLifecycleOwner, Observer {
-                            if (!it)
-                                (bookListRecyclerView.adapter as BookListFullAdapter).notifyDataSetChanged()
-                        })
-                    }
+                    setGridSize(
+                        sharedPrefs.getInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1),
+                        bookListViewChangeIcon,
+                        bookListRecyclerView
+                    )
                 }
 
                 bookListViewChange.setOnClickListener {
-                    if ((bookListRecyclerView.layoutManager as GridLayoutManager).spanCount > 1) {
-                        bookListViewChangeIcon.setImageResource(R.drawable.two_column_list_view)
-                        (bookListRecyclerView.layoutManager as GridLayoutManager).spanCount = 1
-                        bookListRecyclerView.adapter = BookListFullAdapter(bookListViewModel)
-                        bookListViewModel.loadingBooks.observe(viewLifecycleOwner, Observer {
-                            if (!it)
-                                (bookListRecyclerView.adapter as BookListFullAdapter).notifyDataSetChanged()
-                        })
-                        context?.getSharedPreferences(
-                            Preferences.SHARED_PREFS,
-                            Context.MODE_PRIVATE
-                        )?.let {
-                            it.edit {
-                                this.putInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 1)
-                            }
-                        }
-                    } else {
-                        bookListViewChangeIcon.setImageResource(R.drawable.single_column_list_view)
-                        (bookListRecyclerView.layoutManager as GridLayoutManager).spanCount = 2
-                        bookListRecyclerView.adapter = BookListCoverAdapter(bookListViewModel)
-                        bookListViewModel.loadingBooks.observe(viewLifecycleOwner, Observer {
-                            if (!it)
-                                (bookListRecyclerView.adapter as BookListCoverAdapter).notifyDataSetChanged()
-                        })
-                        context?.getSharedPreferences(
-                            Preferences.SHARED_PREFS,
-                            Context.MODE_PRIVATE
-                        )?.let {
-                            it.edit {
-                                this.putInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, 2)
-                            }
-                        }
-                    }
+                    if ((bookListRecyclerView.layoutManager as GridLayoutManager).spanCount == 1)
+                        setGridSize(2, bookListViewChangeIcon, bookListRecyclerView)
+                    else
+                        setGridSize(1, bookListViewChangeIcon, bookListRecyclerView)
                 }
 
                 bookListSearch.doOnTextChanged { text, _, _, _ ->
@@ -116,6 +80,30 @@ class BookListFragment : Fragment() {
             }
         return binding.root
     }
+
+    private fun setGridSize(size: Int, icon: ImageView, bookList: RecyclerView) {
+        context?.getSharedPreferences(
+            Preferences.SHARED_PREFS,
+            Context.MODE_PRIVATE
+        )?.let {
+            it.edit {
+                this.putInt(Preferences.SHARED_PREFS_BOOK_LIST_GRID_VIEW_SIZE, size)
+            }
+        }
+
+        (bookList.layoutManager as GridLayoutManager).spanCount = size
+
+        when (size) {
+            1 -> {
+                icon.setImageResource(R.drawable.two_column_list_view)
+                bookList.adapter = BookListFullAdapter(bookListViewModel)
+            }
+            2 -> {
+                icon.setImageResource(R.drawable.single_column_list_view)
+                bookList.adapter = BookListCoverAdapter(bookListViewModel)
+            }
+        }
+    }
 }
 
 class BookListFullAdapter(
@@ -129,11 +117,11 @@ class BookListFullAdapter(
         return BookItemViewHolder(binding)
     }
 
-    override fun getItemCount() = bookListViewModel.bookList.size
+    override fun getItemCount() = bookListViewModel.bookList.value?.size ?: 0
 
     override fun onBindViewHolder(holder: BookItemViewHolder, position: Int) {
-        val book = bookListViewModel.bookList.toList()[position].second
-        val bookId = bookListViewModel.bookList.toList()[position].first
+        val book = bookListViewModel.bookList.value!!.toList()[position].second
+        val bookId = bookListViewModel.bookList.value!!.toList()[position].first
 
         holder.binding.book = book
 
@@ -189,11 +177,11 @@ class BookListCoverAdapter(
         return BookItemViewHolder(binding)
     }
 
-    override fun getItemCount() = bookListViewModel.bookList.size
+    override fun getItemCount() = bookListViewModel.bookList.value?.size ?: 0
 
     override fun onBindViewHolder(holder: BookItemViewHolder, position: Int) {
-        val book = bookListViewModel.bookList.toList()[position].second
-        val bookId = bookListViewModel.bookList.toList()[position].first
+        val book = bookListViewModel.bookList.value!!.toList()[position].second
+        val bookId = bookListViewModel.bookList.value!!.toList()[position].first
 
         holder.binding.book = book
 

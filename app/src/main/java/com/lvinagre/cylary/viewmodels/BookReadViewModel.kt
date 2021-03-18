@@ -1,5 +1,6 @@
 package com.lvinagre.cylary.viewmodels
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.lvinagre.cylary.models.Book
@@ -13,52 +14,70 @@ import com.lvinagre.cylary.utils.Preferences
 import java.io.File
 
 class BookReadViewModel : ViewModel() {
-    var bookFile: File?
-    var bookmarkUpdateFlag: MutableLiveData<Boolean>
-    var currentChapter: Int
-    var currentPage: Int
-    var loadingBookContent: MutableLiveData<Boolean>
-    var readingBook: Book
-    var readingBookId: String
-    var userMessage: MutableLiveData<String>
+    private val _bookFile = MutableLiveData<File>()
+    val bookFile: LiveData<File>
+        get() = _bookFile
+
+    private val _bookmarkUpdateFlag = MutableLiveData<Boolean>()
+    val bookmarkUpdateFlag: LiveData<Boolean>
+        get() = _bookmarkUpdateFlag
+
+    private val _currentChapter = MutableLiveData<Int>()
+    val currentChapter: LiveData<Int>
+        get() = _currentChapter
+
+    private val _currentPage = MutableLiveData<Int>()
+    val currentPage: LiveData<Int>
+        get() = _currentPage
+
+    private val _loadingBookContent = MutableLiveData<Boolean>()
+    val loadingBookContent: LiveData<Boolean>
+        get() = _loadingBookContent
+
+    private val _readingBook = MutableLiveData<Book>()
+    val readingBook: LiveData<Book>
+        get() = _readingBook
+
+    private var readingBookId: String
+
+    private val _userMessage = MutableLiveData<String>()
+    val userMessage: LiveData<String>
+        get() = _userMessage
 
     init {
-        bookFile = null
-        bookmarkUpdateFlag = MutableLiveData<Boolean>().apply { this.postValue(true) }
-        currentChapter = 0
-        currentPage = 0
-        loadingBookContent = MutableLiveData<Boolean>().apply { this.postValue(true) }
-        readingBook = Book()
+        _bookmarkUpdateFlag.value = true
+        _currentChapter.value = 0
+        _currentPage.value = 0
+        _loadingBookContent.value = true
         readingBookId = ""
-        userMessage = MutableLiveData()
     }
 
     fun loadBook(bookId: String, book: Book, bookmark: String) {
-        loadingBookContent.value = true
-        readingBook = book
+        _loadingBookContent.value = true
+        _readingBook.value = book
         readingBookId = bookId
         if (book.contentType != "PDF") {
-            currentChapter =
+            _currentChapter.value =
                 bookmark.split(Preferences.FIREBASE_USER_BOOKMARK_DELIMITER)[0].toInt()
-            currentPage =
+            _currentPage.value =
                 bookmark.split(Preferences.FIREBASE_USER_BOOKMARK_DELIMITER)[1].toInt()
             loadBookContent()
         } else {
-            currentPage =
+            _currentPage.value =
                 bookmark.toInt()
             loadPdf()
         }
     }
 
-    fun loadBookContent() {
+    private fun loadBookContent() {
         var chapterPadLimit: Int
         var pagePadLimit: Int
 
-        if (readingBook.chapters.isEmpty()) {
+        if (_readingBook.value!!.chapters.isEmpty()) {
             DatabaseService.getBookChapters(readingBookId)
                 .addOnSuccessListener { _chapters ->
                     for (_chapter in 0 until _chapters.documents.size) {
-                        readingBook.chapters.add(
+                        _readingBook.value!!.chapters.add(
                             _chapters.documents[_chapter].toObject(
                                 Chapter::class.java
                             )!!
@@ -66,13 +85,13 @@ class BookReadViewModel : ViewModel() {
                     }
                 }
                 .addOnFailureListener {
-                    userMessage.value = it.localizedMessage
-                    userMessage.postValue(null)
+                    _userMessage.value = it.localizedMessage
+                    _userMessage.postValue(null)
                 }
                 .continueWith {
-                    for (_chapter in 0 until readingBook.chapters.size) {
+                    for (_chapter in 0 until _readingBook.value!!.chapters.size) {
                         chapterPadLimit =
-                            if (readingBook.chapters.size.toString().length > 1) readingBook.chapters.size.toString().length else 2
+                            if (_readingBook.value!!.chapters.size.toString().length > 1) _readingBook.value!!.chapters.size.toString().length else 2
                         DatabaseService.getChapterPages(
                             readingBookId,
                             (_chapter + 1).toString()
@@ -80,7 +99,7 @@ class BookReadViewModel : ViewModel() {
                         )
                             .addOnSuccessListener { _pages ->
                                 for (_page in 0 until _pages.documents.size) {
-                                    readingBook.chapters[_chapter].pages.add(
+                                    _readingBook.value!!.chapters[_chapter].pages.add(
                                         _pages.documents[_page].toObject(
                                             Page::class.java
                                         )!!
@@ -88,13 +107,13 @@ class BookReadViewModel : ViewModel() {
                                 }
                             }
                             .addOnFailureListener {
-                                userMessage.value = it.localizedMessage
-                                userMessage.postValue(null)
+                                _userMessage.value = it.localizedMessage
+                                _userMessage.postValue(null)
                             }
                             .continueWith {
-                                for (_page in 0 until readingBook.chapters[_chapter].pages.size) {
+                                for (_page in 0 until _readingBook.value!!.chapters[_chapter].pages.size) {
                                     pagePadLimit =
-                                        if (readingBook.chapters[_chapter].pages.size.toString().length > 1) readingBook.chapters[_chapter].pages.size.toString().length else 2
+                                        if (_readingBook.value!!.chapters[_chapter].pages.size.toString().length > 1) _readingBook.value!!.chapters[_chapter].pages.size.toString().length else 2
                                     DatabaseService.getPageParagraphs(
                                         readingBookId,
                                         (_chapter + 1).toString()
@@ -104,22 +123,22 @@ class BookReadViewModel : ViewModel() {
                                     )
                                         .addOnSuccessListener { _paragraphs ->
                                             for (_paragraph in 0 until _paragraphs.documents.size) {
-                                                readingBook.chapters[_chapter].pages[_page].paragraphs.add(
+                                                _readingBook.value!!.chapters[_chapter].pages[_page].paragraphs.add(
                                                     _paragraphs.documents[_paragraph].toObject(
                                                         Paragraph::class.java
                                                     )!!
                                                 )
                                             }
 
-                                            if (_chapter == readingBook.chapters.size - 1 &&
-                                                _page == readingBook.chapters[_chapter].pages.size - 1
+                                            if (_chapter == _readingBook.value!!.chapters.size - 1 &&
+                                                _page == _readingBook.value!!.chapters[_chapter].pages.size - 1
                                             ) {
-                                                loadingBookContent.postValue(false)
+                                                _loadingBookContent.postValue(false)
                                             }
                                         }
                                         .addOnFailureListener {
-                                            userMessage.value = it.localizedMessage
-                                            userMessage.postValue(null)
+                                            _userMessage.value = it.localizedMessage
+                                            _userMessage.postValue(null)
                                         }
                                 }
                             }
@@ -127,72 +146,73 @@ class BookReadViewModel : ViewModel() {
                 }
 
         } else {
-            loadingBookContent.postValue(false)
+            _loadingBookContent.postValue(false)
         }
     }
 
     fun loadPage(next: Boolean) {
-        loadingBookContent.value = true
+        _loadingBookContent.value = true
         if (next) {
-            if (currentPage == readingBook.chapters[currentChapter].pages.size - 1) {
-                if (currentChapter != readingBook.chapters.size - 1) {
-                    currentChapter += 1
-                    currentPage = 0
-                    UpdateBookmark()
+            if (_currentPage.value == _readingBook.value!!.chapters[_currentChapter.value!!].pages.size - 1) {
+                if (_currentChapter.value != _readingBook.value!!.chapters.size - 1) {
+                    _currentChapter.value = _currentChapter.value!!.plus(1)
+                    _currentPage.value = 0
+                    updateBookmark()
                 }
             } else {
-                currentPage += 1
-                UpdateBookmark()
+                _currentPage.value = _currentPage.value!!.plus(1)
+                updateBookmark()
             }
         } else {
-            if (currentPage == 0) {
-                if (currentChapter != 0) {
-                    currentChapter -= 1
-                    currentPage = readingBook.chapters[currentChapter].pages.size - 1
-                    UpdateBookmark()
+            if (_currentPage.value!! == 0) {
+                if (_currentChapter.value!! != 0) {
+                    _currentChapter.value = currentChapter.value!!.minus(1)
+                    _currentPage.value =
+                        _readingBook.value!!.chapters[_currentChapter.value!!].pages.size.minus(1)
+                    updateBookmark()
                 }
             } else {
-                currentPage -= 1
-                UpdateBookmark()
+                _currentPage.value = _currentPage.value!!.minus(1)
+                updateBookmark()
             }
         }
-        loadingBookContent.value = false
+        _loadingBookContent.value = false
     }
 
     fun getParagraphImage(imageUrl: String) =
         StorageService.getContentImageReference(readingBookId, imageUrl)
 
-    fun loadPdf() {
-        bookFile = File.createTempFile(readingBookId, "pdf")
-        bookFile?.let { file ->
+    private fun loadPdf() {
+        _bookFile.value = File.createTempFile(readingBookId, "pdf")
+        _bookFile.value?.let { file ->
             StorageService.getPdf(readingBookId)
                 .getFile(file)
                 .addOnSuccessListener {
-                    loadingBookContent.postValue(false)
+                    _loadingBookContent.postValue(false)
                 }
                 .addOnFailureListener {
-                    userMessage.value = it.localizedMessage
-                    userMessage.postValue(null)
+                    _userMessage.value = it.localizedMessage
+                    _userMessage.postValue(null)
                 }
         }
     }
 
-    fun UpdateBookmark(page: Int? = null) {
-        bookmarkUpdateFlag.value = false
+    fun updateBookmark(page: Int? = null) {
+        _bookmarkUpdateFlag.value = false
 
         DatabaseService.setUserBookmark(
             AuthService.getUserId(),
             readingBookId to
                     (page?.toString()
-                        ?: "${currentChapter}${Preferences.FIREBASE_USER_BOOKMARK_DELIMITER}${currentPage}")
+                        ?: "${_currentChapter.value!!}${Preferences.FIREBASE_USER_BOOKMARK_DELIMITER}${_currentPage.value!!}")
         )
             .addOnCompleteListener {
-                bookmarkUpdateFlag.postValue(true)
+                _bookmarkUpdateFlag.postValue(true)
             }
             .addOnFailureListener {
-                bookmarkUpdateFlag.postValue(false)
-                userMessage.value = it.localizedMessage
-                userMessage.postValue(null)
+                _bookmarkUpdateFlag.postValue(false)
+                _userMessage.value = it.localizedMessage
+                _userMessage.postValue(null)
             }
     }
 
