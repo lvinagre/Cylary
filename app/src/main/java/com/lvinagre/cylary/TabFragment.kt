@@ -9,7 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.google.android.material.tabs.TabLayoutMediator
 import com.lvinagre.cylary.databinding.FragmentTabBinding
-import kotlinx.android.synthetic.main.fragment_tab.*
 
 class TabFragment : Fragment() {
     lateinit var binding: FragmentTabBinding
@@ -29,8 +28,8 @@ class TabFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val tabFragmentAdapter = TabFragmentAdapter(this)
-        pager.adapter = tabFragmentAdapter
-        TabLayoutMediator(tab_layout, pager) { tab, position ->
+        binding.pager.adapter = tabFragmentAdapter
+        TabLayoutMediator(binding.tabLayout, binding.pager) { tab, position ->
             when (position) {
                 0 -> {
                     tab.text = getString(R.string.books)

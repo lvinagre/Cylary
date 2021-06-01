@@ -1,7 +1,7 @@
 package com.lvinagre.cylary.models
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 /*
  * Page object class

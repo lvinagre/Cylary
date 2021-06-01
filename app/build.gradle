@@ -1,10 +1,9 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'kotlin-android'
-apply plugin: "androidx.navigation.safeargs.kotlin"
-apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
-
+apply plugin: 'kotlin-parcelize'
+apply plugin: "androidx.navigation.safeargs.kotlin"
 
 android {
     buildTypes {
@@ -14,21 +13,21 @@ android {
         }
     }
 
-    compileSdkVersion 29
+    compileSdkVersion 30
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    dataBinding {
-        enabled = true
+    buildFeatures {
+        dataBinding = true
     }
 
     defaultConfig {
         applicationId "com.lvinagre.cylary"
         minSdkVersion 21
-        targetSdkVersion 29
+        targetSdkVersion 30
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         versionCode 1
         versionName "1.0.0"
@@ -41,20 +40,18 @@ android {
 
 dependencies {
     androidTestImplementation "androidx.arch.core:core-testing:2.1.0"
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0-beta01'
-    androidTestImplementation 'androidx.test:runner:1.3.0-beta01'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0-beta01'
+    androidTestImplementation 'androidx.test:runner:1.4.0-beta01'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
 
-    implementation 'com.paypal.sdk:paypal-android-sdk:2.16.0'
-
-    implementation 'androidx.appcompat:appcompat:1.2.0-beta01'
-    implementation 'androidx.constraintlayout:constraintlayout:2.0.0-beta4'
-    implementation 'androidx.core:core-ktx:1.3.0-rc01'
+    implementation 'androidx.appcompat:appcompat:1.4.0-alpha01'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.0-beta02'
+    implementation 'androidx.core:core-ktx:1.6.0-beta01'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
-    implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
-    implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
+    implementation "androidx.navigation:navigation-fragment-ktx:2.3.5"
+    implementation "androidx.navigation:navigation-ui-ktx:2.3.5"
     implementation 'com.android.support:multidex:1.0.3'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
     implementation 'com.firebaseui:firebase-ui-storage:6.2.1'
@@ -64,10 +61,15 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:19.3.1'
     implementation 'com.google.firebase:firebase-firestore-ktx:21.4.3'
     implementation 'com.google.firebase:firebase-storage-ktx:19.1.1'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'com.paypal.sdk:paypal-android-sdk:2.16.0'
+    implementation "javax.xml.bind:jaxb-api:2.3.1"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.5.0"
     implementation fileTree(dir: 'libs', include: ['*.jar', "*.aar"])
 
     kapt 'com.github.bumptech.glide:compiler:4.11.0'
+    kapt "com.sun.xml.bind:jaxb-core:2.3.0.1"
+    kapt "com.sun.xml.bind:jaxb-impl:2.3.2"
+    kapt "javax.xml.bind:jaxb-api:2.3.1"
 
-    testImplementation 'junit:junit:4.13-beta-3'
+    testImplementation 'junit:junit:4.13.2'
 }

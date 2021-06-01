@@ -12,10 +12,10 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
+import com.lvinagre.cylary.databinding.DialogEmailChangeBinding
 import com.lvinagre.cylary.databinding.FragmentProfileBinding
 import com.lvinagre.cylary.utils.Preferences
 import com.lvinagre.cylary.viewmodels.UserViewModel
-import kotlinx.android.synthetic.main.dialog_email_change.view.*
 
 class ProfileFragment : Fragment() {
 
@@ -33,25 +33,26 @@ class ProfileFragment : Fragment() {
                 viewModel = userViewModel
 
                 profileChangeEmail.setOnClickListener {
+                    var db = DialogEmailChangeBinding.inflate(LayoutInflater.from(context))
                     val dialog = AlertDialog.Builder(context).create()
                     dialog
-                        .setView(inflater.inflate(R.layout.dialog_email_change, null).apply {
-                            dialog_email_current_email.setText(userViewModel.getUserEmail())
+                        .setView(db.root).apply {
+                            db.dialogEmailCurrentEmail.setText(userViewModel.getUserEmail())
 
-                            dialog_email_new_email.doOnTextChanged { email, _, _, _ ->
-                                dialog_email_confirm.isEnabled =
+                            db.dialogEmailNewEmail.doOnTextChanged { email, _, _, _ ->
+                                db.dialogEmailConfirm.isEnabled =
                                     userViewModel.validEmail(email.toString())
                             }
 
-                            dialog_email_cancel.setOnClickListener {
+                            db.dialogEmailCancel.setOnClickListener {
                                 dialog.cancel()
                             }
 
-                            dialog_email_confirm.setOnClickListener {
-                                userViewModel.updateUserEmail(dialog_email_new_email.text.toString())
+                            db.dialogEmailConfirm.setOnClickListener {
+                                userViewModel.updateUserEmail(db.dialogEmailNewEmail.text.toString())
                                 dialog.dismiss()
                             }
-                        })
+                        }
                     dialog.show()
                 }
 

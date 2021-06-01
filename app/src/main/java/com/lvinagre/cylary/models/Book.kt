@@ -1,7 +1,7 @@
 package com.lvinagre.cylary.models
 
 import android.os.Parcelable
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
 
 /*
  * Book object class
@@ -16,7 +16,7 @@ data class Book(
     val publisher: String = "",
     val tags: MutableList<String> = mutableListOf(),
     val title: String = ""
-) : Parcelable {
+): Parcelable {
     override fun toString(): String {
         return "Book(" +
                 "author=${author}, " +
