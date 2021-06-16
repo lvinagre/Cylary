@@ -26,9 +26,15 @@
     <string name="payment_message">Sua mensalidade de membro do %s precisa ser renovada.\n\nEssa taxa nos ajuda a manter a infraestrutura envolvida no funcionamento tdo app e a adicionar novos conteúdos para os usuários.</string>
     <string name="payment_successful">Obrigado por nos ajudar! Você já pode usar o app normalmente!</string>
     <string name="profile">Perfil</string>
+    <plurals name="profile_readings">
+        <item quantity="zero">Lendo: Nenhum livro</item>
+        <item quantity="one">Lendo: %d livro</item>
+        <item quantity="other">Lendo: %d livros</item>
+    </plurals>
+    <string name="profile_title">Seu Perfil</string>
+    <string name="profile_valid_date">Acesso valido até: %s</string>
     <string name="read">Iniciar leitura</string>
     <string name="renew">Renovar</string>
-    <string name="salutation">Olá %s!\nSeu acesso expirará em %s</string>
     <string name="signUp"><u>Novo por aqui? Clique aqui para se increver!</u></string>
     <string name="signUp_needInfo">Preenchar suas informações primeiro.</string>
     <string name="user_email_changed">Email alterado com sucesso!</string>

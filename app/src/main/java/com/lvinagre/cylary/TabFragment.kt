@@ -34,13 +34,13 @@ class TabFragment : Fragment() {
                 0 -> {
                     tab.text = getString(R.string.books)
                     context?.let {
-                        tab.icon = ContextCompat.getDrawable(it, R.drawable.books)
+                        tab.icon = ContextCompat.getDrawable(it, R.drawable.outline_collections_bookmark_white_48)
                     }
                 }
                 1 -> {
                     tab.text = getString(R.string.profile)
                     context?.let {
-                        tab.icon = ContextCompat.getDrawable(it, R.drawable.profile)
+                        tab.icon = ContextCompat.getDrawable(it, R.drawable.outline_account_circle_white_48)
                     }
                 }
             }

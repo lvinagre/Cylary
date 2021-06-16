@@ -28,7 +28,7 @@
                 android:layout_height="@dimen/profile_icon_size"
                 android:layout_marginHorizontal="@dimen/margin_default"
                 android:layout_marginBottom="@dimen/margin_default"
-                android:src="@drawable/book_anim"
+                android:src="@drawable/book_placeholder"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

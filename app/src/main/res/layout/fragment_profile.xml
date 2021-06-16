@@ -13,45 +13,82 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/primary_dark">
 
-        <ImageView
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/profile_icon"
-            android:layout_width="@dimen/profile_icon_size"
-            android:layout_height="@dimen/profile_icon_size"
-            android:layout_marginHorizontal="@dimen/margin_default"
-            android:layout_marginTop="@dimen/margin_increased"
-            android:src="@drawable/book_anim"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/profile_user"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/margin_default"
-            android:fontFamily="serif"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:gravity="center"
-            android:text="@{String.format(@string/salutation, viewModel.getUserEmail,viewModel.user.getReadableExpireDate)}"
-            android:textAlignment="center"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/profile_salutation_text"
-            app:layout_constraintBottom_toBottomOf="@id/profile_icon"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_default"
+            app:layout_constraintBottom_toTopOf="@id/profile_changeEmail"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/profile_icon"
-            app:layout_constraintTop_toTopOf="@id/profile_icon" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:text="@string/profile_title"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_medium"
+                app:fontFamily="@font/halaney" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/outline_account_circle_white_48" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/profile_user"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:text="@{viewModel.getUserEmail}"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/profile_valid_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:text="@{String.format(@string/profile_valid_date, viewModel.user.getReadableExpireDate)}"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_default" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/profile_readings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:text="@{@plurals/profile_readings(viewModel.user.bookmarks.size, viewModel.user.bookmarks.size)}"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_default" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/profile_changeEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/margin_default"
-            android:layout_marginTop="@dimen/margin_increased"
             android:text="@string/email_change"
             android:textSize="@dimen/text_default"
+            app:layout_constraintBottom_toTopOf="@id/profile_passwordReset"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/profile_icon" />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/profile_passwordReset"
@@ -61,9 +98,9 @@
             android:layout_marginTop="@dimen/margin_default"
             android:text="@string/password_reset"
             android:textSize="@dimen/text_default"
+            app:layout_constraintBottom_toTopOf="@id/profile_logout"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/profile_changeEmail" />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/profile_logout"
@@ -71,11 +108,12 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/margin_default"
             android:layout_marginTop="@dimen/margin_default"
+            android:layout_marginBottom="@dimen/margin_default"
             android:text="@string/logout"
             android:textSize="@dimen/text_default"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/profile_passwordReset" />
+            app:layout_constraintStart_toStartOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

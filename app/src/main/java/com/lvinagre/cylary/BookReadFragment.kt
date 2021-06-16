@@ -202,13 +202,13 @@ class BookReadFragment : Fragment() {
                             Glide
                                 .with(paragraph)
                                 .load(imageUrl.result)
-                                .placeholder(R.drawable.book_anim)
-                                .error(R.drawable.book_anim)
+                                .placeholder(R.drawable.book_placeholder)
+                                .error(R.drawable.book_placeholder)
                                 .into(paragraph)
                         } else {
                             context?.let { ctx ->
                                 paragraph.setImageDrawable(
-                                    ContextCompat.getDrawable(ctx, R.drawable.book_anim)
+                                    ContextCompat.getDrawable(ctx, R.drawable.book_placeholder)
                                 )
                             }
                         }

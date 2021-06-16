@@ -123,27 +123,59 @@ class BookListFullAdapter(
         val book = bookListViewModel.bookList.value!!.toList()[position].second
         val bookId = bookListViewModel.bookList.value!!.toList()[position].first
 
-        holder.binding.book = book
+        with(holder) {
+            this.binding.book = book
+            if (position + 1 / 2 == 0) {
+                this.binding.bookCard.setCardBackgroundColor(
+                    ContextCompat.getColor(
+                        this.itemView.context,
+                        R.color.primary
+                    )
+                )
+                this.binding.cardBookCover.setCardBackgroundColor(
+                    ContextCompat.getColor(
+                        this.itemView.context,
+                        R.color.primary
+                    )
+                )
+            } else {
+                this.binding.bookCard.setCardBackgroundColor(
+                    ContextCompat.getColor(
+                        this.itemView.context,
+                        R.color.accent
+                    )
+                )
+                this.binding.cardBookCover.setCardBackgroundColor(
+                    ContextCompat.getColor(
+                        this.itemView.context,
+                        R.color.accent
+                    )
+                )
+            }
+        }
 
         bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
             if (it.isSuccessful) {
                 Glide
                     .with(holder.itemView.context)
                     .load(it.result)
-                    .error(R.drawable.book_anim)
-                    .placeholder(R.drawable.book_anim)
-                    .into(holder.binding.cardBookCover)
+                    .error(R.drawable.book_placeholder)
+                    .placeholder(R.drawable.book_placeholder)
+                    .into(holder.binding.cardBookCoverImage)
             } else {
-                holder.binding.cardBookCover.setImageDrawable(
-                    ContextCompat.getDrawable(
-                        holder.itemView.context,
-                        R.drawable.book_anim
-                    )
-                )
+                Glide
+                    .with(holder.itemView.context)
+                    .load(R.drawable.book_cover_image)
+                    .error(R.drawable.book_cover_image)
+                    .placeholder(R.drawable.book_placeholder)
+                    .into(holder.binding.cardBookCoverImage)
             }
         }
 
-        holder.binding.cardBookTags.text = book.tags.joinToString(", ")
+        holder.binding.cardBookTags.text = holder.itemView.context.getString(
+            R.string.book_details_tags,
+            book.tags.joinToString(", ")
+        )
 
         holder.binding.bookCard.setOnClickListener {
             it.findNavController()
@@ -187,21 +219,26 @@ class BookListCoverAdapter(
 
         bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
             if (it.isSuccessful) {
+                // Not sure why, but if scaling is not exactly here, it doesn't work...
                 holder.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
                 Glide
                     .with(holder.itemView.context)
                     .load(it.result)
-                    .error(R.drawable.book_anim)
-                    .placeholder(R.drawable.book_anim)
+                    .error(R.drawable.book_cover_image)
+                    .placeholder(R.drawable.book_placeholder)
                     .into(holder.binding.cardBookCover)
+
+                holder.binding.cardBookCoverTitle.visibility = View.GONE
             } else {
-                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.FIT_XY
-                holder.binding.cardBookCover.setImageDrawable(
-                    ContextCompat.getDrawable(
-                        holder.itemView.context,
-                        R.drawable.book_anim
-                    )
-                )
+                // Not sure why, but if scaling is not exactly here, it doesn't work...
+                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
+                Glide
+                    .with(holder.itemView.context)
+                    .load(R.drawable.book_cover_image)
+                    .error(R.drawable.book_cover_image)
+                    .placeholder(R.drawable.book_placeholder)
+                    .into(holder.binding.cardBookCover)
+                holder.binding.cardBookCoverTitle.visibility = View.VISIBLE
             }
         }
 

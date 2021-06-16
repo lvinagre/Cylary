@@ -39,7 +39,7 @@
             <androidx.appcompat.widget.AppCompatImageView
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/book_read_icon_size"
-                android:src="@drawable/book_anim" />
+                android:src="@drawable/book_cover_image" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"

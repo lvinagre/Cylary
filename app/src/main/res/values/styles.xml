@@ -8,4 +8,10 @@
         <item name="colorAccent">@color/accent</item>
     </style>
 
+    <style name="LoginTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:textColorHint">@color/white</item>
+        <item name="hintTextColor">@color/white</item>
+        <item name="boxStrokeColor">@color/login_input_layout</item>
+    </style>
+
 </resources>
