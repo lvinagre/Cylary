@@ -3,6 +3,7 @@
     <string name="book_details_publisher">Editora: %s</string>
     <string name="book_details_pages">Páginas: %d</string>
     <string name="book_details_tags">Tags: %s</string>
+    <string name="book_load_error">Erro ao carregar conteúdo do livro...</string>
     <string name="book_pages">%d páginas</string>
     <string name="book_page_counter">Página %d de %d</string>
     <string name="book_no_publisher">Não publicado</string>

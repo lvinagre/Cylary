@@ -5,6 +5,7 @@
     <string name="book_details_publisher">Publisher: %s</string>
     <string name="book_details_pages">Pages: %d</string>
     <string name="book_details_tags">Tags: %s</string>
+    <string name="book_load_error">Error loading book content...</string>
     <string name="book_pages">%d pages</string>
     <string name="book_page_counter">Page %d of %d</string>
     <string name="book_no_publisher">No publisher</string>

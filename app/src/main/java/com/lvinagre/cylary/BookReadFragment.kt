@@ -13,6 +13,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.google.android.material.snackbar.Snackbar
@@ -127,11 +128,22 @@ class BookReadFragment : Fragment() {
                 // TODO: Should pop back on error loading content
                 bookReadViewModel.userMessage.observe(viewLifecycleOwner, Observer {
                     if (!it.isNullOrEmpty())
-                        Snackbar.make(
-                            requireView(),
-                            it,
-                            Snackbar.LENGTH_LONG
-                        ).show()
+                        when (it) {
+                            Preferences.FIREBASE_BOOK_LOAD_ERROR -> {
+                                findNavController().popBackStack()
+                                Snackbar.make(
+                                    requireView(),
+                                    getString(R.string.book_load_error),
+                                    Snackbar.LENGTH_LONG
+                                ).show()
+                            }
+
+                            else -> Snackbar.make(
+                                requireView(),
+                                it,
+                                Snackbar.LENGTH_LONG
+                            ).show()
+                        }
                 })
             }
         return binding.root

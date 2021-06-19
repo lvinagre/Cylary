@@ -85,7 +85,7 @@ class BookReadViewModel : ViewModel() {
                     }
                 }
                 .addOnFailureListener {
-                    _userMessage.value = it.localizedMessage
+                    _userMessage.value = Preferences.FIREBASE_BOOK_LOAD_ERROR
                     _userMessage.postValue(null)
                 }
                 .continueWith {
@@ -107,7 +107,7 @@ class BookReadViewModel : ViewModel() {
                                 }
                             }
                             .addOnFailureListener {
-                                _userMessage.value = it.localizedMessage
+                                _userMessage.value = Preferences.FIREBASE_BOOK_LOAD_ERROR
                                 _userMessage.postValue(null)
                             }
                             .continueWith {
@@ -137,7 +137,8 @@ class BookReadViewModel : ViewModel() {
                                             }
                                         }
                                         .addOnFailureListener {
-                                            _userMessage.value = it.localizedMessage
+                                            _userMessage.value =
+                                                Preferences.FIREBASE_BOOK_LOAD_ERROR
                                             _userMessage.postValue(null)
                                         }
                                 }
@@ -191,7 +192,7 @@ class BookReadViewModel : ViewModel() {
                     _loadingBookContent.postValue(false)
                 }
                 .addOnFailureListener {
-                    _userMessage.value = it.localizedMessage
+                    _userMessage.value = Preferences.FIREBASE_BOOK_LOAD_ERROR
                     _userMessage.postValue(null)
                 }
         }

@@ -10,6 +10,7 @@ object Preferences {
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_COLLECTION: String = "chapters"
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_PAGE_COLLECTION: String = "pages"
     const val FIREBASE_LIBRARY_CONTENT_CHAPTER_PAGE_PARAGRAPH_COLLECTION: String = "paragraphs"
+    const val FIREBASE_BOOK_LOAD_ERROR = "bookLoadError"
     const val FIREBASE_USER_BOOKMARKS: String = "bookmarks"
     const val FIREBASE_USER_BOOKMARK_DELIMITER: String = "_"
     const val FIREBASE_USER_EXPIREDATE: String = "expireDate"
