@@ -46,6 +46,13 @@ class BookReadFragment : Fragment() {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = bookReadViewModel
 
+                Glide
+                    .with(root.context)
+                    .load(args.bookCover)
+                    .placeholder(R.drawable.book_placeholder)
+                    .error(R.drawable.book_cover_image)
+                    .into(bookReadCover)
+
                 bookReadViewModel.loadBook(args.bookId, args.book, args.bookmark)
 
                 if (args.book.contentType != "PDF") {

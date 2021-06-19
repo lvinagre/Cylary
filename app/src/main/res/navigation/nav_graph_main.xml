@@ -50,6 +50,9 @@
         <argument
             android:name="bookmark"
             app:argType="string" />
+        <argument
+            android:name="bookCover"
+            app:argType="android.graphics.Bitmap" />
     </fragment>
     <fragment
         android:id="@+id/bookListFrament"

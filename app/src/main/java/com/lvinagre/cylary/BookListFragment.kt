@@ -9,6 +9,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.view.drawToBitmap
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -183,7 +184,8 @@ class BookListFullAdapter(
                     TabFragmentDirections.actionTabFragmentToBookReadFragment(
                         bookId,
                         book,
-                        bookListViewModel.getBookBookmark(bookId, book.contentType)
+                        bookListViewModel.getBookBookmark(bookId, book.contentType),
+                        holder.binding.cardBookCoverImage.drawToBitmap()
                     )
                 )
         }

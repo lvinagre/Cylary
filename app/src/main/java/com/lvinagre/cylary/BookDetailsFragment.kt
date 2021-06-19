@@ -30,7 +30,8 @@ class BookDetailsFragment : Fragment() {
                             BookDetailsFragmentDirections.actionBookDetailsFragmentToBookReadFragment(
                                 args.bookId,
                                 args.book,
-                                args.bookmark
+                                args.bookmark,
+                                args.bookCover
                             )
                         )
                 }
