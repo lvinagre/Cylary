@@ -92,6 +92,14 @@
                 app:layout_constraintStart_toStartOf="@id/card_book_cover"
                 app:layout_constraintTop_toBottomOf="@id/card_book_cover" />
 
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/book_details_language"
+                android:layout_width="@dimen/book_card_flag_size"
+                android:layout_height="@dimen/book_card_flag_size"
+                android:src="@drawable/flag_en_uk"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/card_book_tags"
                 android:layout_width="wrap_content"

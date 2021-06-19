@@ -1,6 +1,7 @@
 package com.lvinagre.cylary
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -126,6 +127,19 @@ class BookListFullAdapter(
 
         with(holder) {
             this.binding.book = book
+
+            Glide
+                .with(this.itemView.context)
+                .load(
+                    this.itemView.context.resources.getIdentifier(
+                        "flag_${book.language}",
+                        "drawable",
+                        this.itemView.context.packageName
+                    )
+                )
+                .into(this.binding.bookDetailsLanguage)
+
+            this.binding.bookDetailsLanguage
             if (position + 1 / 2 == 0) {
                 this.binding.bookCard.setCardBackgroundColor(
                     ContextCompat.getColor(
@@ -218,6 +232,17 @@ class BookListCoverAdapter(
         val bookId = bookListViewModel.bookList.value!!.toList()[position].first
 
         holder.binding.book = book
+
+        Glide
+            .with(holder.itemView.context)
+            .load(
+                holder.itemView.context.resources.getIdentifier(
+                    "flag_${book.language}",
+                    "drawable",
+                    holder.itemView.context.packageName
+                )
+            )
+            .into(holder.binding.cardBookLanguage)
 
         bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
             if (it.isSuccessful) {

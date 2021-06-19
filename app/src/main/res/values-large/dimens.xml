@@ -4,6 +4,7 @@
     <dimen name="book_card_corner">15dp</dimen>
     <dimen name="book_card_cover_height">267dp</dimen>
     <dimen name="book_card_cover_width">188dp</dimen>
+    <dimen name="book_card_flag_size">36dp</dimen>
     <dimen name="book_card_text_default">21sp</dimen>
     <dimen name="book_card_text_small">19sp</dimen>
     <dimen name="book_card_publisher_pages_text">21sp</dimen>
