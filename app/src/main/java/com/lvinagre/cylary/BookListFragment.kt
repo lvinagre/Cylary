@@ -1,6 +1,7 @@
 package com.lvinagre.cylary
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -24,6 +25,7 @@ import com.lvinagre.cylary.databinding.CardBookBinding
 import com.lvinagre.cylary.databinding.CardBookCoverBinding
 import com.lvinagre.cylary.databinding.FragmentBookListBinding
 import com.lvinagre.cylary.utils.Preferences
+import com.lvinagre.cylary.utils.encodeBitmap
 import com.lvinagre.cylary.viewmodels.BookListViewModel
 
 class BookListFragment : Fragment() {
@@ -199,7 +201,10 @@ class BookListFullAdapter(
                         bookId,
                         book,
                         bookListViewModel.getBookBookmark(bookId, book.contentType),
-                        holder.binding.cardBookCoverImage.drawToBitmap()
+                        encodeBitmap(
+                            holder.binding.cardBookCoverImage.drawToBitmap(),
+                            Bitmap.CompressFormat.PNG
+                        )
                     )
                 )
         }
@@ -276,7 +281,10 @@ class BookListCoverAdapter(
                         bookId,
                         book,
                         bookListViewModel.getBookBookmark(bookId, book.contentType),
-                        holder.binding.cardBookCover.drawable.toBitmap()
+                        encodeBitmap(
+                            holder.binding.cardBookCover.drawable.toBitmap(),
+                            Bitmap.CompressFormat.PNG
+                        )
                     )
                 )
         }

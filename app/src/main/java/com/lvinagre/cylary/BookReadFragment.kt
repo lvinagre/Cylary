@@ -21,6 +21,7 @@ import com.lvinagre.cylary.databinding.FragmentBookReadBinding
 import com.lvinagre.cylary.models.Paragraph
 import com.lvinagre.cylary.utils.JustifyTextView
 import com.lvinagre.cylary.utils.Preferences
+import com.lvinagre.cylary.utils.decodeBitmap
 import com.lvinagre.cylary.viewmodels.BookReadViewModel
 import com.unity3d.ads.IUnityAdsListener
 import com.unity3d.ads.UnityAds
@@ -48,7 +49,7 @@ class BookReadFragment : Fragment() {
 
                 Glide
                     .with(root.context)
-                    .load(args.bookCover)
+                    .load(decodeBitmap(args.bookCover))
                     .placeholder(R.drawable.book_placeholder)
                     .error(R.drawable.book_cover_image)
                     .into(bookReadCover)
