@@ -130,18 +130,11 @@ class BookListFullAdapter(
         with(holder) {
             this.binding.book = book
 
-            Glide
-                .with(this.itemView.context)
-                .load(
-                    this.itemView.context.resources.getIdentifier(
-                        "flag_${book.language}",
-                        "drawable",
-                        this.itemView.context.packageName
-                    )
-                )
-                .into(this.binding.bookDetailsLanguage)
+            this.binding.cardBookTags.text = holder.itemView.context.getString(
+                R.string.book_details_tags,
+                book.tags.joinToString(", ")
+            )
 
-            this.binding.bookDetailsLanguage
             if (position + 1 / 2 == 0) {
                 this.binding.bookCard.setCardBackgroundColor(
                     ContextCompat.getColor(
@@ -169,47 +162,54 @@ class BookListFullAdapter(
                     )
                 )
             }
-        }
 
-        bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
-            if (it.isSuccessful) {
-                Glide
-                    .with(holder.itemView.context)
-                    .load(it.result)
-                    .error(R.drawable.book_placeholder)
-                    .placeholder(R.drawable.book_placeholder)
-                    .into(holder.binding.cardBookCoverImage)
-            } else {
-                Glide
-                    .with(holder.itemView.context)
-                    .load(R.drawable.book_cover_image)
-                    .error(R.drawable.book_cover_image)
-                    .placeholder(R.drawable.book_placeholder)
-                    .into(holder.binding.cardBookCoverImage)
-            }
-        }
-
-        holder.binding.cardBookTags.text = holder.itemView.context.getString(
-            R.string.book_details_tags,
-            book.tags.joinToString(", ")
-        )
-
-        holder.binding.bookCard.setOnClickListener {
-            it.findNavController()
-                .navigate(
-                    TabFragmentDirections.actionTabFragmentToBookReadFragment(
-                        bookId,
-                        book,
-                        bookListViewModel.getBookBookmark(bookId, book.contentType),
-                        encodeBitmap(
-                            holder.binding.cardBookCoverImage.drawToBitmap(),
-                            Bitmap.CompressFormat.PNG
-                        )
+            Glide
+                .with(this.itemView.context)
+                .load(
+                    this.itemView.context.resources.getIdentifier(
+                        "flag_${book.language}",
+                        "drawable",
+                        this.itemView.context.packageName
                     )
                 )
-        }
+                .into(this.binding.bookDetailsLanguage)
 
-        holder.binding.executePendingBindings()
+            bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
+                if (it.isSuccessful) {
+                    Glide
+                        .with(this.itemView.context)
+                        .load(it.result)
+                        .error(R.drawable.book_placeholder)
+                        .placeholder(R.drawable.book_placeholder)
+                        .into(this.binding.cardBookCoverImage)
+                } else {
+                    Glide
+                        .with(this.itemView.context)
+                        .load(R.drawable.book_cover_image)
+                        .error(R.drawable.book_cover_image)
+                        .placeholder(R.drawable.book_placeholder)
+                        .into(this.binding.cardBookCoverImage)
+                }
+            }
+                .continueWith {
+                    this.binding.bookCard.setOnClickListener {
+                        it.findNavController()
+                            .navigate(
+                                TabFragmentDirections.actionTabFragmentToBookReadFragment(
+                                    bookId,
+                                    book,
+                                    bookListViewModel.getBookBookmark(bookId, book.contentType),
+                                    encodeBitmap(
+                                        this.binding.cardBookCoverImage.drawToBitmap(),
+                                        Bitmap.CompressFormat.PNG
+                                    )
+                                )
+                            )
+                    }
+                }
+
+            this.binding.executePendingBindings()
+        }
     }
 
 
@@ -236,60 +236,63 @@ class BookListCoverAdapter(
         val book = bookListViewModel.bookList.value!!.toList()[position].second
         val bookId = bookListViewModel.bookList.value!!.toList()[position].first
 
-        holder.binding.book = book
+        with(holder) {
+            this.binding.book = book
 
-        Glide
-            .with(holder.itemView.context)
-            .load(
-                holder.itemView.context.resources.getIdentifier(
-                    "flag_${book.language}",
-                    "drawable",
-                    holder.itemView.context.packageName
-                )
-            )
-            .into(holder.binding.cardBookLanguage)
-
-        bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
-            if (it.isSuccessful) {
-                // Not sure why, but if scaling is not exactly here, it doesn't work...
-                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
-                Glide
-                    .with(holder.itemView.context)
-                    .load(it.result)
-                    .error(R.drawable.book_cover_image)
-                    .placeholder(R.drawable.book_placeholder)
-                    .into(holder.binding.cardBookCover)
-
-                holder.binding.cardBookCoverTitle.visibility = View.GONE
-            } else {
-                // Not sure why, but if scaling is not exactly here, it doesn't work...
-                holder.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
-                Glide
-                    .with(holder.itemView.context)
-                    .load(R.drawable.book_cover_image)
-                    .error(R.drawable.book_cover_image)
-                    .placeholder(R.drawable.book_placeholder)
-                    .into(holder.binding.cardBookCover)
-                holder.binding.cardBookCoverTitle.visibility = View.VISIBLE
-            }
-        }
-
-        holder.binding.bookCard.setOnClickListener {
-            it.findNavController()
-                .navigate(
-                    TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
-                        bookId,
-                        book,
-                        bookListViewModel.getBookBookmark(bookId, book.contentType),
-                        encodeBitmap(
-                            holder.binding.cardBookCover.drawable.toBitmap(),
-                            Bitmap.CompressFormat.PNG
-                        )
+            Glide
+                .with(this.itemView.context)
+                .load(
+                    this.itemView.context.resources.getIdentifier(
+                        "flag_${book.language}",
+                        "drawable",
+                        this.itemView.context.packageName
                     )
                 )
-        }
+                .into(this.binding.cardBookLanguage)
 
-        holder.binding.executePendingBindings()
+            bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
+                if (it.isSuccessful) {
+                    // Not sure why, but if scaling is not exactly here, it doesn't work...
+                    this.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
+                    Glide
+                        .with(this.itemView.context)
+                        .load(it.result)
+                        .error(R.drawable.book_cover_image)
+                        .placeholder(R.drawable.book_placeholder)
+                        .into(this.binding.cardBookCover)
+
+                    this.binding.cardBookCoverTitle.visibility = View.GONE
+                } else {
+                    // Not sure why, but if scaling is not exactly here, it doesn't work...
+                    this.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
+                    Glide
+                        .with(this.itemView.context)
+                        .load(R.drawable.book_cover_image)
+                        .error(R.drawable.book_cover_image)
+                        .placeholder(R.drawable.book_placeholder)
+                        .into(this.binding.cardBookCover)
+                    this.binding.cardBookCoverTitle.visibility = View.VISIBLE
+                }
+            }
+                .continueWith {
+                    this.binding.bookCard.setOnClickListener {
+                        it.findNavController()
+                            .navigate(
+                                TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
+                                    bookId,
+                                    book,
+                                    bookListViewModel.getBookBookmark(bookId, book.contentType),
+                                    encodeBitmap(
+                                        this.binding.cardBookCover.drawable.toBitmap(),
+                                        Bitmap.CompressFormat.PNG
+                                    )
+                                )
+                            )
+                    }
+                }
+
+            this.binding.executePendingBindings()
+        }
     }
 
 
