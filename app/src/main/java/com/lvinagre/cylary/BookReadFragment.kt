@@ -114,9 +114,9 @@ class BookReadFragment : Fragment() {
                             bookReadViewModel.bookFile.value?.let { book ->
                                 pdfReader.fromFile(book)
                                     .autoSpacing(true)
-                                    .defaultPage(bookReadViewModel.currentPage.value!!)
+                                    .defaultPage(bookReadViewModel.currentPage.value!!.toInt())
                                     .onPageChange { page, _ ->
-                                        bookReadViewModel.updateBookmark(page)
+                                        bookReadViewModel.updateBookmark(page.toString())
 
                                         bookReadPageCounter.text = getString(
                                             R.string.book_page_counter,
@@ -168,8 +168,8 @@ class BookReadFragment : Fragment() {
 
         pageCounter.text = getString(
             R.string.book_page_counter,
-            getCurrentPageRealNumber(),
-            bookReadViewModel.readingBook.value!!.numberOfPages
+            bookReadViewModel.currentPage.value!!.toInt(),
+            bookReadViewModel.readingBook.value!!.pages.size
         )
 
         getCurrentPageFooter().run {
@@ -193,8 +193,8 @@ class BookReadFragment : Fragment() {
             }
         }
         pageParagraphs.removeAllViews()
-        getCurrentPageParagraphs().forEach {
-            if (it.header.isNotEmpty()) {
+        getCurrentPageParagraphs()?.forEach {
+            if (it.value.header.isNotEmpty()) {
                 val header =
                     LayoutInflater.from(this.context)
                         .inflate(
@@ -203,10 +203,10 @@ class BookReadFragment : Fragment() {
                             false
                         ) as JustifyTextView
                 pageParagraphs.addView(header)
-                header.text = it.header
+                header.text = it.value.header
             }
-            if (it.content.isNotEmpty()) {
-                if (it.content.startsWith(Preferences.IMAGE_URL_PREFIX, true)) {
+            if (it.value.content.isNotEmpty()) {
+                if (it.value.content.startsWith(Preferences.IMAGE_URL_PREFIX, true)) {
                     val paragraph = LayoutInflater.from(this.context)
                         .inflate(
                             R.layout.layout_paragraph_content_image,
@@ -216,7 +216,7 @@ class BookReadFragment : Fragment() {
                     pageParagraphs.addView(paragraph)
 
                     bookReadViewModel.getParagraphImage(
-                        it.content.split(Preferences.IMAGE_URL_PREFIX)[1]
+                        it.value.content.split(Preferences.IMAGE_URL_PREFIX)[1]
                     ).downloadUrl.continueWith { imageUrl ->
                         if (imageUrl.isSuccessful) {
                             Glide
@@ -232,7 +232,7 @@ class BookReadFragment : Fragment() {
                                 )
                             }
                         }
-                        if (it.footer.isEmpty())
+                        if (it.value.footer.isEmpty())
                             paragraph.updatePadding(
                                 bottom = resources.getDimension(R.dimen.margin_small).toInt()
                             )
@@ -245,14 +245,14 @@ class BookReadFragment : Fragment() {
                             false
                         ) as JustifyTextView
                     pageParagraphs.addView(paragraph)
-                    paragraph.text = it.content
-                    if (it.footer.isEmpty())
+                    paragraph.text = it.value.content
+                    if (it.value.footer.isEmpty())
                         paragraph.updatePadding(
                             bottom = resources.getDimension(R.dimen.margin_small).toInt()
                         )
                 }
             }
-            if (it.footer.isNotEmpty()) {
+            if (it.value.footer.isNotEmpty()) {
                 val footer = LayoutInflater.from(this.context)
                     .inflate(
                         R.layout.layout_paragraph_footer,
@@ -260,43 +260,36 @@ class BookReadFragment : Fragment() {
                         false
                     ) as JustifyTextView
                 pageParagraphs.addView(footer)
-                footer.text = it.footer
+                footer.text = it.value.footer
                 footer.updatePadding(
                     bottom = resources.getDimension(R.dimen.margin_small).toInt()
                 )
             }
         }
-        pageParagraphs.invalidate()
     }
 
     private fun getCurrentChapterTitle(): String =
         "${
             getString(
                 R.string.chapter,
-                bookReadViewModel.currentChapter.value!!.plus(1).toString()
+                bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.chapter
             )
         } ${
-            bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].title
+            bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.chapter]
         }"
 
     private fun getCurrentPageFooter(): String =
-        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].footer
-
-    private fun getCurrentPageRealNumber(): Int =
-        (bookReadViewModel.readingBook.value!!.chapters
-            .filterIndexed { index, _ -> index < bookReadViewModel.currentChapter.value!! }
-            .map { chapter -> chapter.pages.size }
-            .sum() + bookReadViewModel.currentPage.value!! + 1)
+        bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.footer
 
     private fun getCurrentPageHeader(): String =
-        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].header
+        bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.header
 
-    private fun getCurrentPageParagraphs(): MutableList<Paragraph> =
-        bookReadViewModel.readingBook.value!!.chapters[bookReadViewModel.currentChapter.value!!].pages[bookReadViewModel.currentPage.value!!].paragraphs
+    private fun getCurrentPageParagraphs(): MutableMap<String, Paragraph> =
+        bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.paragraphs
 
     private fun displayRewardedVideoAd() {
         if (UnityAds.isReady(Preferences.UNITY_PLACEMENT)
-            && getCurrentPageRealNumber() % Preferences.UNITY_AD_PER_PAGES == 0
+            && bookReadViewModel.currentPage.value!!.toInt() % Preferences.UNITY_AD_PER_PAGES == 0
         ) {
             UnityAds.show(activity, Preferences.UNITY_PLACEMENT);
         }

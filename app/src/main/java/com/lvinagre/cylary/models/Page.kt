@@ -8,7 +8,8 @@ import kotlinx.parcelize.Parcelize
  */
 @Parcelize
 data class Page(
+    val chapter: String = "",
     val footer: String = "",
     val header: String = "",
-    val paragraphs: MutableList<Paragraph> = mutableListOf()
+    val paragraphs: MutableMap<String, Paragraph> = mutableMapOf(),
 ) : Parcelable

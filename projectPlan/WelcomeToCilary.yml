@@ -1,0 +1,100 @@
+WelcomeToCilary:
+  chapters:
+    1: What is Cilary
+    2: Navigation
+    3: Writing formats
+    4: Financial support
+  pages:
+    1:
+      chapter: 1
+      header: Welcome to Cylary!
+      paragraphs:
+        1:
+          content: Cylary is an app created to foster indie writers with their writings. We hope you enjoy your time in the app and also let your friends know about it.
+        2:
+          content: If you are a writer, once you have something put together and want to share it with other people, you can send us the content. This content will be analysed and published in the platform.
+          footer: Please, bear in mind that we are not looking for content that may look offensive to other people.
+    2:
+      chapter: 2
+      paragraphs:
+        1:
+          content: On Cylary, each user is able to see a list of writings and read content based on wether it seems to be something they enjoy. There is a view with longer descriptions that will get the reader directly to read her/his selection and a view that show the user only covers and, in this view, upon selection, will show the user the writing information before getting her/him to the writing's content.
+        2:
+          content: The writings are displayed to the readers in two different formats, depending on what is provided by the writer: either a native reader, develoed in the app to give the best experience to the reader or parsing files that are formated by the writer.
+    3:
+      chapter: 2
+      paragraphs:
+        1:
+          content: Cylary will keep track of the user's readings, no matter the writing format, and will bookmark the last page presented to the user of each writing so that the user may return at anytime to continue where he/she left it before.
+        2:
+          content: This is an automatic process and requires internet access. Although, if the internet connection is lost while reading, the app will keep track of it to update the bookmark once connection is available again*.
+          footer: * as long as the app data is not cleaned.
+    4:
+      chapter: 2
+      paragraphs:
+        1:
+          content: Cylary's navigation control system was thought to be intuitive as navigation can be on a touch screen system.
+        2:
+          content: Basic navigation uses swipe up/down to navigate through a page content and swipe left/right to go to the previous/next page.
+        3:
+          content: When the writing is being parsed from a file, Cylary offers the reader the opportunity of zooming in/out to navigate through the contents of a page in addition to the previously described. Also, if enough zoom is applied, swipe left/right will navigate the page's content before moving to the next page.
+          footer: On the native reader, the aspect is preserved and the text/image sizes vary with the reader's device screen size.
+        4:
+          content: The reader can also expect Cylary to always present the content in light/day mode (white background). This would five the reader more control on the screen brightness and other device features as blue light filter.
+    5:
+      chapter: 3
+      paragraphs:
+        1:
+          content: When writers want to publish their writing on Cylary, as already mentioned, there are two ways to do so: providing a file in PDF format or sending the content to be set in the native reader.
+        2:
+          content: Either way, there are a few things that are common to both. First thing, both will require the writer to provide some information on the writing:
+        3:
+          content: - The Author's full name
+        4:
+          content: - The writing's title
+        5:
+          content: - A description of the writing history (What is it about?)
+        6:
+          content: - If published elsewhere, the publisher's name
+        7:
+          content: - A set of tags so the readers can search for it
+        8:
+          content: Also, have in mind that the first part of your writing, let's call it first chapter, should be about the Author. This is the only rule to the content's flow any writing must have.
+        9:
+          content: The writer can include any piece of information about him/herself that would be nice or relevant for the readers to know about. Again, just remember that the text should not be offensive to others.
+    6:
+      chapter: 3
+      paragraphs:
+        1:
+          content: The second important part is how the files should be provided.
+        2:
+          content: Well, there is no rule on how PDF files can be formated. The writer can use any of the available writing software. For example LibreOffice Writer, Google Docs, Microsoft Word, Apple Pages, LaTex... I think you got it.
+        3:
+          content: Write down all the ideas, include images in the middle of it, images in the entire page, charts, tables, anything. Just remember it has to be exported to a PDF file in the end.
+        4:
+          content: Once happy with the result, it can be sent to Cylary with the common information so the writing can be published in the app.
+    7:
+      chapter: 3
+      paragraphs:
+        1:
+          content: For the native reader, writers must provide the content in JSON/YAML format and any images they want to be presented together with it. The contents of the JSON/YAML file will be described below and more on their structure is surely available on the internet. However, a template in available in case it sounds easier to follow along.
+        2:
+          content: The first level of the content is the writing identification, for example its title. This will enclose everything else.
+        3:
+          content: The second level holds two dictionaries, one being the writing chapters and the other the pages.
+        4:
+          content: The third level is different for each parent. In chapters case, it consists of pairs for chapter (1,2,3...) and their titles. For pages, it is a dictionary for each page in the writing.
+        5:
+          content: The fourth level, which represents each page, has four siblings: the chapter number which the page is part of, an optional header, an optional footer and a dicionary of paragraphs.
+        6:
+          content: The fifth and sixth levels, represents the dicitionary of paragraphs and each paragraph and their content, respectively. Paragraphs have three siblings: an optional header, an optional footer and the content of the paragraph.
+        7:
+          content: Paragraphs' content also has a special treatment: they can be either text, which should just be put there; or they can be images. In the later case, the content of the paragraph should be exactly "imageUrl!" followed by the name of the image fille to be shown. Of course, the file has to be sent to Cylary.
+    8:
+      chapter: 4
+      paragraphs:
+        1:
+          content: In order to be able to provide better experience to the readers, Cylary uses market grade background platforms, which are not free. To afford that, in the moment, Cylary has ads in place to be shown to the readers after every few pages of reading, no matter the page size (as short or as long as the writter sets it).
+          footer: Readers will be unable to skip ads and they are presented in a random way so that the user has the chance to see different ads during his reading (and maybe have a moment to blink and freshen the eyes?).
+        2:
+          content: Note that we currently filter the genre of ads that are shown in the app to avoid being offensive to readers as well. If you ever find something offensive, let us know, and we will check it with care.

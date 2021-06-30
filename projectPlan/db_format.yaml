@@ -4,7 +4,6 @@ books:
     contentType: "DB or PDF"
     description: This is the description of the book.
     enabled: true #Only on DB to control what is shown in the App (filtered on database service)
-    numberOfPages: 480
     publisher: The Publisher
     tags:
       - tag1
@@ -13,63 +12,64 @@ books:
 booksContents:
   Book_ID:
     chapters:
-      01:
-        pages:
-          01:
-            footer: Pa1 Footer
-            header: Pa1 Header
-            paragraphs:
-              01:
-                content: All the paragraph content you want to appear.
-                footer: Pg1 Footer
-                header: Pg1 Header
-              02:
-                content: All the paragraph content you want to appear.
-                footer: Pg2 Footer
-                header: Pg2 Header
-          02:
-            footer: Pa1 Footer
-            header: Pa1 Header
-            paragraphs:
-              01:
-                content: All the paragraph content you want to appear.
-                footer: Pg1 Footer
-                header: Pg1 Header
-              02:
-                content: All the paragraph content you want to appear.
-                footer: Pg2 Footer
-                header: Pg2 Header
-        title: First chapter
-      02:
-        pages:
-          01:
-            footer: Pa1 Footer
-            header: Pa1 Header
-            paragraphs:
-              01:
-                content: All the paragraph content you want to appear.
-                footer: Pg1 Footer
-                header: Pg1 Header
-              02:
-                content: All the paragraph content you want to appear.
-                footer: Pg2 Footer
-                header: Pg2 Header
-          02:
-            footer: Pa1 Footer
-            header: Pa1 Header
-            paragraphs:
-              01:
-                content: All the paragraph content you want to appear.
-                footer: Pg1 Footer
-                header: Pg1 Header
-              02:
-                content: imageUrl!${nameOfTheImageToShow}
-                footer: Pg2 Footer
-                header: Pg2 Header
-        title: Second chapter
+      1: Chapter Title
+      2: Chapter two Title
+      3: Chapter three Title
+    pages:
+      1:
+        chapter: 1
+        footer: Pa1 Footer
+        header: Pa1 Header
+        paragraphs:
+          1:
+            content: All the paragraph content you want to appear.
+            footer: Pg1 Footer
+            header: Pg1 Header
+          2:
+            content: All the paragraph content you want to appear.
+            footer: Pg2 Footer
+            header: Pg2 Header
+      2:
+        chapter: 2
+        footer: Pa1 Footer
+        header: Pa1 Header
+        paragraphs:
+          1:
+            content: All the paragraph content you want to appear.
+            footer: Pg1 Footer
+            header: Pg1 Header
+          2:
+            content: All the paragraph content you want to appear.
+            footer: Pg2 Footer
+            header: Pg2 Header
+      3:
+        chapter: 2
+        footer: Pa1 Footer
+        header: Pa1 Header
+        paragraphs:
+          1:
+            content: All the paragraph content you want to appear.
+            footer: Pg1 Footer
+            header: Pg1 Header
+          2:
+            content: All the paragraph content you want to appear.
+            footer: Pg2 Footer
+            header: Pg2 Header
+      4:
+        chapter: 3
+        footer: Pa1 Footer
+        header: Pa1 Header
+        paragraphs:
+          1:
+            content: All the paragraph content you want to appear.
+            footer: Pg1 Footer
+            header: Pg1 Header
+          2:
+            content: imageUrl!${nameOfTheImageToShow}
+            footer: Pg2 Footer
+            header: Pg2 Header
 users:
   User_ID:
     expireDate: YYYYMM
     bookmarks:
-      Book_ID: 12 #For PDF
-      Book_ID2: 1_5 #For native navigation
+      Book_ID: 12

@@ -9,11 +9,11 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class Book(
     val author: String = "",
-    val chapters: MutableList<Chapter> = mutableListOf(),
-    val contentType: String = "PDF",
+    var chapters: MutableMap<String, String> = mutableMapOf(),
+    val contentType: String = "",
     val description: String = "",
     val language: String = "",
-    val numberOfPages: Int = 1,
+    var pages: MutableMap<String, Page> = mutableMapOf(),
     val publisher: String = "",
     val tags: MutableList<String> = mutableListOf(),
     val title: String = ""
@@ -24,7 +24,6 @@ data class Book(
                 "contentType=${contentType}, " +
                 "description=${description}, " +
                 "language=${language}, " +
-                "numberOfPages=${numberOfPages}, " +
                 "publisher=${publisher}, " +
                 "tags=${tags}, " +
                 "title=${title}"

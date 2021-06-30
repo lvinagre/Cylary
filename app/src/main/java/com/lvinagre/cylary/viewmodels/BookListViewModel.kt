@@ -69,13 +69,8 @@ class BookListViewModel : ViewModel() {
             }
     }
 
-    fun getBookBookmark(bookId: String, contentType: String): String = if (contentType != "PDF")
-        user.value?.bookmarks?.get(bookId)
-            ?: "0${Preferences.FIREBASE_USER_BOOKMARK_DELIMITER}0"
-    else
-        user.value?.bookmarks?.get(bookId)
-            ?: "0"
-
+    fun getBookBookmark(bookId: String): String =
+        user.value?.bookmarks?.get(bookId) ?: "1"
 
     fun getBookCover(bookId: String) =
         StorageService.getBookCoverReference(bookId)

@@ -88,20 +88,6 @@
                     app:layout_constraintTop_toBottomOf="@id/book_details_author" />
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/book_details_pages"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/margin_small"
-                    android:fontFamily="sans-serif"
-                    android:text="@{String.format(@string/book_details_pages, book.numberOfPages)}"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/text_default"
-
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/book_details_publisher" />
-
-                <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/book_details_tags"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -112,7 +98,7 @@
 
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/book_details_pages" />
+                    app:layout_constraintTop_toBottomOf="@id/book_details_publisher" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>

@@ -80,11 +80,11 @@
             </androidx.cardview.widget.CardView>
 
             <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/card_book_publisher_pages"
+                android:id="@+id/card_book_publisher"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
-                android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher) + `\n` + String.format(@string/book_pages, book.numberOfPages)}"
+                android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher)}"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/book_card_publisher_pages_text"

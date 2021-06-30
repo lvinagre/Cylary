@@ -198,7 +198,7 @@ class BookListFullAdapter(
                                 TabFragmentDirections.actionTabFragmentToBookReadFragment(
                                     bookId,
                                     book,
-                                    bookListViewModel.getBookBookmark(bookId, book.contentType),
+                                    bookListViewModel.getBookBookmark(bookId),
                                     encodeBitmap(
                                         this.binding.cardBookCoverImage.drawToBitmap(),
                                         Bitmap.CompressFormat.PNG
@@ -281,7 +281,7 @@ class BookListCoverAdapter(
                                 TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
                                     bookId,
                                     book,
-                                    bookListViewModel.getBookBookmark(bookId, book.contentType),
+                                    bookListViewModel.getBookBookmark(bookId),
                                     encodeBitmap(
                                         this.binding.cardBookCover.drawable.toBitmap(),
                                         Bitmap.CompressFormat.PNG
