@@ -11,6 +11,7 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.view.doOnLayout
 import androidx.core.view.drawToBitmap
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
@@ -163,6 +164,23 @@ class BookListFullAdapter(
                 )
             }
 
+            this.binding.cardBookCoverImage.doOnLayout {
+                this.binding.bookCard.setOnClickListener {
+                    it.findNavController()
+                        .navigate(
+                            TabFragmentDirections.actionTabFragmentToBookReadFragment(
+                                bookId,
+                                book,
+                                bookListViewModel.getBookBookmark(bookId),
+                                encodeBitmap(
+                                    this.binding.cardBookCoverImage.drawToBitmap(),
+                                    Bitmap.CompressFormat.PNG
+                                )
+                            )
+                        )
+                }
+            }
+
             Glide
                 .with(this.itemView.context)
                 .load(
@@ -191,22 +209,6 @@ class BookListFullAdapter(
                         .into(this.binding.cardBookCoverImage)
                 }
             }
-                .continueWith {
-                    this.binding.bookCard.setOnClickListener {
-                        it.findNavController()
-                            .navigate(
-                                TabFragmentDirections.actionTabFragmentToBookReadFragment(
-                                    bookId,
-                                    book,
-                                    bookListViewModel.getBookBookmark(bookId),
-                                    encodeBitmap(
-                                        this.binding.cardBookCoverImage.drawToBitmap(),
-                                        Bitmap.CompressFormat.PNG
-                                    )
-                                )
-                            )
-                    }
-                }
 
             this.binding.executePendingBindings()
         }
@@ -238,6 +240,23 @@ class BookListCoverAdapter(
 
         with(holder) {
             this.binding.book = book
+
+            this.binding.cardBookCover.doOnLayout {
+                this.binding.bookCard.setOnClickListener {
+                    it.findNavController()
+                        .navigate(
+                            TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
+                                bookId,
+                                book,
+                                bookListViewModel.getBookBookmark(bookId),
+                                encodeBitmap(
+                                    this.binding.cardBookCover.drawable.toBitmap(),
+                                    Bitmap.CompressFormat.PNG
+                                )
+                            )
+                        )
+                }
+            }
 
             Glide
                 .with(this.itemView.context)
@@ -274,22 +293,6 @@ class BookListCoverAdapter(
                     this.binding.cardBookCoverTitle.visibility = View.VISIBLE
                 }
             }
-                .continueWith {
-                    this.binding.bookCard.setOnClickListener {
-                        it.findNavController()
-                            .navigate(
-                                TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
-                                    bookId,
-                                    book,
-                                    bookListViewModel.getBookBookmark(bookId),
-                                    encodeBitmap(
-                                        this.binding.cardBookCover.drawable.toBitmap(),
-                                        Bitmap.CompressFormat.PNG
-                                    )
-                                )
-                            )
-                    }
-                }
 
             this.binding.executePendingBindings()
         }
