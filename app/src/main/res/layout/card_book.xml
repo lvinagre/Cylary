@@ -66,7 +66,6 @@
                 android:id="@+id/card_book_cover"
                 android:layout_width="@dimen/book_card_cover_width"
                 android:layout_height="@dimen/book_card_cover_height"
-                android:layout_marginBottom="@dimen/margin_small"
                 app:cardCornerRadius="@dimen/book_card_corner"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -83,6 +82,7 @@
                 android:id="@+id/card_book_publisher"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_small"
                 android:fontFamily="sans-serif"
                 android:text="@{(book.publisher.empty ? @string/book_no_publisher : book.publisher)}"
                 android:textAlignment="center"
@@ -94,24 +94,23 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/book_details_language"
-                android:layout_width="@dimen/book_card_flag_size"
-                android:layout_height="@dimen/book_card_flag_size"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
                 android:src="@drawable/flag_en_uk"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintBottom_toBottomOf="@id/card_book_publisher"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/card_book_publisher" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/card_book_tags"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_small"
                 android:layout_marginBottom="@dimen/margin_small"
                 android:fontFamily="sans-serif"
-                android:gravity="center"
-                android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/book_card_text_small"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/card_book_cover"
                 app:layout_constraintStart_toStartOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
