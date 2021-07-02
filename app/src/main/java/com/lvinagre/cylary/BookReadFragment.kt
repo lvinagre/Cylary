@@ -193,8 +193,9 @@ class BookReadFragment : Fragment() {
             }
         }
         pageParagraphs.removeAllViews()
-        getCurrentPageParagraphs()?.forEach {
-            if (it.value.header.isNotEmpty()) {
+        for (i in 1..getCurrentPageParagraphs().size) {
+            val paragraph = getCurrentPageParagraphs()[i.toString()]!!
+            if (paragraph.header.isNotEmpty()) {
                 val header =
                     LayoutInflater.from(this.context)
                         .inflate(
@@ -203,56 +204,57 @@ class BookReadFragment : Fragment() {
                             false
                         ) as JustifyTextView
                 pageParagraphs.addView(header)
-                header.text = it.value.header
+                header.text = paragraph.header
             }
-            if (it.value.content.isNotEmpty()) {
-                if (it.value.content.startsWith(Preferences.IMAGE_URL_PREFIX, true)) {
-                    val paragraph = LayoutInflater.from(this.context)
+
+            if (paragraph.content.isNotEmpty()) {
+                if (paragraph.content.startsWith(Preferences.IMAGE_URL_PREFIX, true)) {
+                    val paragraphImage = LayoutInflater.from(this.context)
                         .inflate(
                             R.layout.layout_paragraph_content_image,
                             pageParagraphs,
                             false
                         ) as ImageView
-                    pageParagraphs.addView(paragraph)
+                    pageParagraphs.addView(paragraphImage)
 
                     bookReadViewModel.getParagraphImage(
-                        it.value.content.split(Preferences.IMAGE_URL_PREFIX)[1]
+                        paragraph.content.split(Preferences.IMAGE_URL_PREFIX)[1]
                     ).downloadUrl.continueWith { imageUrl ->
                         if (imageUrl.isSuccessful) {
                             Glide
-                                .with(paragraph)
+                                .with(paragraphImage)
                                 .load(imageUrl.result)
                                 .placeholder(R.drawable.book_placeholder)
                                 .error(R.drawable.book_placeholder)
-                                .into(paragraph)
+                                .into(paragraphImage)
                         } else {
                             context?.let { ctx ->
-                                paragraph.setImageDrawable(
+                                paragraphImage.setImageDrawable(
                                     ContextCompat.getDrawable(ctx, R.drawable.book_placeholder)
                                 )
                             }
                         }
-                        if (it.value.footer.isEmpty())
-                            paragraph.updatePadding(
+                        if (paragraph.footer.isEmpty())
+                            paragraphImage.updatePadding(
                                 bottom = resources.getDimension(R.dimen.margin_small).toInt()
                             )
                     }
                 } else {
-                    val paragraph = LayoutInflater.from(this.context)
+                    val paragraphText = LayoutInflater.from(this.context)
                         .inflate(
                             R.layout.layout_paragraph_content,
                             pageParagraphs,
                             false
                         ) as JustifyTextView
-                    pageParagraphs.addView(paragraph)
-                    paragraph.text = it.value.content
-                    if (it.value.footer.isEmpty())
-                        paragraph.updatePadding(
+                    pageParagraphs.addView(paragraphText)
+                    paragraphText.text = paragraph.content
+                    if (paragraph.footer.isEmpty())
+                        paragraphText.updatePadding(
                             bottom = resources.getDimension(R.dimen.margin_small).toInt()
                         )
                 }
             }
-            if (it.value.footer.isNotEmpty()) {
+            if (paragraph.footer.isNotEmpty()) {
                 val footer = LayoutInflater.from(this.context)
                     .inflate(
                         R.layout.layout_paragraph_footer,
@@ -260,7 +262,7 @@ class BookReadFragment : Fragment() {
                         false
                     ) as JustifyTextView
                 pageParagraphs.addView(footer)
-                footer.text = it.value.footer
+                footer.text = paragraph.footer
                 footer.updatePadding(
                     bottom = resources.getDimension(R.dimen.margin_small).toInt()
                 )
