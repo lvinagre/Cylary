@@ -41,6 +41,8 @@ class BookReadFragment : Fragment() {
         UnityAds.addListener(unityAdsListener)
         UnityAds.initialize(context, Preferences.UNITY_ID, true)
 
+        var readPageCounter = 1
+
         val binding = FragmentBookReadBinding
             .inflate(inflater, container, false)
             .apply {
@@ -73,15 +75,21 @@ class BookReadFragment : Fragment() {
                             }
                             MotionEvent.ACTION_UP -> {
                                 swipeXFinal = event.x
-
+                                var change = false
                                 if ((swipeXFinal - swipeXInit).absoluteValue > swipeDistance) {
                                     if (swipeXFinal > swipeXInit) {
-                                        bookReadViewModel.loadPage(false)
-                                        displayRewardedVideoAd()
+                                        change = bookReadViewModel.loadPage(false)
+
                                     } else {
-                                        bookReadViewModel.loadPage(true)
-                                        displayRewardedVideoAd()
+                                        change = bookReadViewModel.loadPage(true)
                                     }
+                                    if (change) ++readPageCounter
+
+                                    if (readPageCounter >= 5) {
+                                        displayRewardedVideoAd()
+                                        readPageCounter = 0
+                                    }
+
                                     bookPageReader.scrollTo(0, 0)
                                 }
                                 true
@@ -290,9 +298,7 @@ class BookReadFragment : Fragment() {
         bookReadViewModel.readingBook.value!!.pages[bookReadViewModel.currentPage.value!!]!!.paragraphs
 
     private fun displayRewardedVideoAd() {
-        if (UnityAds.isReady(Preferences.UNITY_PLACEMENT)
-            && bookReadViewModel.currentPage.value!!.toInt() % Preferences.UNITY_AD_PER_PAGES == 0
-        ) {
+        if (UnityAds.isReady(Preferences.UNITY_PLACEMENT)) {
             UnityAds.show(activity, Preferences.UNITY_PLACEMENT);
         }
     }

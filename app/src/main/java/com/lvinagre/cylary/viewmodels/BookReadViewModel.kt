@@ -81,20 +81,27 @@ class BookReadViewModel : ViewModel() {
         }
     }
 
-    fun loadPage(next: Boolean) {
+    fun loadPage(next: Boolean): Boolean {
         _loadingBookContent.value = true
         if (next) {
             if (_currentPage.value!!.toInt() != _readingBook.value!!.pages.size) {
                 _currentPage.value = _currentPage.value!!.toInt().plus(1).toString()
                 updateBookmark(_currentPage.value!!)
+                _loadingBookContent.value = false
+                return true
             }
+            _loadingBookContent.value = false
+            return false
         } else {
             if (_currentPage.value!!.toInt() != 1) {
                 _currentPage.value = _currentPage.value!!.toInt().minus(1).toString()
                 updateBookmark(_currentPage.value!!)
+                _loadingBookContent.value = false
+                return true
             }
+            _loadingBookContent.value = false
+            return false
         }
-        _loadingBookContent.value = false
     }
 
     fun getParagraphImage(imageUrl: String) =
