@@ -39,7 +39,7 @@ class BookReadFragment : Fragment() {
     ): View? {
         val unityAdsListener = UnityAdsListener()
         UnityAds.addListener(unityAdsListener)
-        UnityAds.initialize(context, Preferences.UNITY_ID, true)
+        UnityAds.initialize(context, Preferences.UNITY_ID, false)
 
         var readPageCounter = 1
 
