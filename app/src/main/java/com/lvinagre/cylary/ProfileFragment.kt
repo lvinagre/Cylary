@@ -32,6 +32,9 @@ class ProfileFragment : Fragment() {
                 lifecycleOwner = viewLifecycleOwner
                 viewModel = userViewModel
 
+                // Update user bookmarks counting
+                userViewModel.isUserSignedIn()
+
                 profileChangeEmail.setOnClickListener {
                     var db = DialogEmailChangeBinding.inflate(LayoutInflater.from(context))
                     val dialog = AlertDialog.Builder(context).create()
