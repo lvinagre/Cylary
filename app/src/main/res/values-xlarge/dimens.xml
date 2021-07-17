@@ -2,6 +2,7 @@
 <resources>
     <dimen name="book_card_elevation">20dp</dimen>
     <dimen name="book_card_corner">20dp</dimen>
+    <dimen name="book_card_cover">700dp</dimen>
     <dimen name="book_card_cover_height">356dp</dimen>
     <dimen name="book_card_cover_width">250dp</dimen>
     <dimen name="book_card_flag_size">48dp</dimen>

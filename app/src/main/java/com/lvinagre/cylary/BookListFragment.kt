@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.graphics.drawable.toBitmap
@@ -21,6 +22,13 @@ import androidx.navigation.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.CustomTarget
+import com.bumptech.glide.request.target.SimpleTarget
+import com.bumptech.glide.request.target.Target
+import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.snackbar.Snackbar
 import com.lvinagre.cylary.databinding.CardBookBinding
 import com.lvinagre.cylary.databinding.CardBookCoverBinding
@@ -164,23 +172,6 @@ class BookListFullAdapter(
                 )
             }
 
-            this.binding.cardBookCoverImage.doOnLayout {
-                this.binding.bookCard.setOnClickListener {
-                    it.findNavController()
-                        .navigate(
-                            TabFragmentDirections.actionTabFragmentToBookReadFragment(
-                                bookId,
-                                book,
-                                bookListViewModel.getBookBookmark(bookId),
-                                encodeBitmap(
-                                    this.binding.cardBookCoverImage.drawToBitmap(),
-                                    Bitmap.CompressFormat.PNG
-                                )
-                            )
-                        )
-                }
-            }
-
             Glide
                 .with(this.itemView.context)
                 .load(
@@ -196,17 +187,93 @@ class BookListFullAdapter(
                 if (it.isSuccessful) {
                     Glide
                         .with(this.itemView.context)
+                        .asBitmap()
                         .load(it.result)
-                        .error(R.drawable.book_placeholder)
                         .placeholder(R.drawable.book_placeholder)
+                        .listener(object : RequestListener<Bitmap> {
+                            override fun onLoadFailed(
+                                e: GlideException?,
+                                model: Any?,
+                                target: Target<Bitmap>?,
+                                isFirstResource: Boolean
+                            ): Boolean {
+                                binding.bookCard.setOnClickListener {
+                                    it.findNavController()
+                                        .navigate(
+                                            TabFragmentDirections.actionTabFragmentToBookReadFragment(
+                                                bookId,
+                                                book,
+                                                bookListViewModel.getBookBookmark(bookId),
+                                                encodeBitmap(
+                                                    AppCompatResources.getDrawable(
+                                                        it.context,
+                                                        R.drawable.book_cover_image
+                                                    )!!.toBitmap(),
+                                                    Bitmap.CompressFormat.PNG
+                                                )
+                                            )
+                                        )
+                                }
+                                return false
+                            }
+
+                            override fun onResourceReady(
+                                resource: Bitmap?,
+                                model: Any?,
+                                target: Target<Bitmap>?,
+                                dataSource: DataSource?,
+                                isFirstResource: Boolean
+                            ): Boolean {
+                                resource?.let { resource ->
+                                    binding.bookCard.setOnClickListener {
+                                        it.findNavController()
+                                            .navigate(
+                                                TabFragmentDirections.actionTabFragmentToBookReadFragment(
+                                                    bookId,
+                                                    book,
+                                                    bookListViewModel.getBookBookmark(bookId),
+                                                    encodeBitmap(
+                                                        resource,
+                                                        Bitmap.CompressFormat.PNG
+                                                    )
+                                                )
+                                            )
+                                    }
+                                }
+                                return false
+                            }
+                        })
                         .into(this.binding.cardBookCoverImage)
                 } else {
                     Glide
                         .with(this.itemView.context)
+                        .asBitmap()
                         .load(R.drawable.book_cover_image)
-                        .error(R.drawable.book_cover_image)
                         .placeholder(R.drawable.book_placeholder)
-                        .into(this.binding.cardBookCoverImage)
+                        .into(object : CustomTarget<Bitmap>() {
+                            override fun onResourceReady(
+                                resource: Bitmap,
+                                transition: Transition<in Bitmap>?
+                            ) {
+                                binding.cardBookCoverImage.setImageBitmap(resource)
+                                binding.bookCard.setOnClickListener {
+                                    it.findNavController()
+                                        .navigate(
+                                            TabFragmentDirections.actionTabFragmentToBookReadFragment(
+                                                bookId,
+                                                book,
+                                                bookListViewModel.getBookBookmark(bookId),
+                                                encodeBitmap(
+                                                    resource,
+                                                    Bitmap.CompressFormat.PNG
+                                                )
+                                            )
+                                        )
+                                }
+                            }
+
+                            override fun onLoadCleared(placeholder: Drawable?) {}
+                        })
                 }
             }
 
@@ -241,23 +308,6 @@ class BookListCoverAdapter(
         with(holder) {
             this.binding.book = book
 
-            this.binding.cardBookCover.doOnLayout {
-                this.binding.bookCard.setOnClickListener {
-                    it.findNavController()
-                        .navigate(
-                            TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
-                                bookId,
-                                book,
-                                bookListViewModel.getBookBookmark(bookId),
-                                encodeBitmap(
-                                    this.binding.cardBookCover.drawable.toBitmap(),
-                                    Bitmap.CompressFormat.PNG
-                                )
-                            )
-                        )
-                }
-            }
-
             Glide
                 .with(this.itemView.context)
                 .load(
@@ -271,26 +321,99 @@ class BookListCoverAdapter(
 
             bookListViewModel.getBookCover(bookId).downloadUrl.continueWith {
                 if (it.isSuccessful) {
-                    // Not sure why, but if scaling is not exactly here, it doesn't work...
-                    this.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
                     Glide
                         .with(this.itemView.context)
+                        .asBitmap()
                         .load(it.result)
-                        .error(R.drawable.book_cover_image)
                         .placeholder(R.drawable.book_placeholder)
-                        .into(this.binding.cardBookCover)
+                        .error(R.drawable.book_cover_image)
+                        .listener(object : RequestListener<Bitmap> {
+                            override fun onLoadFailed(
+                                e: GlideException?,
+                                model: Any?,
+                                target: Target<Bitmap>?,
+                                isFirstResource: Boolean
+                            ): Boolean {
+                                binding.cardBookCoverTitle.visibility = View.VISIBLE
+                                binding.bookCard.setOnClickListener {
+                                    it.findNavController()
+                                        .navigate(
+                                            TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
+                                                bookId,
+                                                book,
+                                                bookListViewModel.getBookBookmark(bookId),
+                                                encodeBitmap(
+                                                    AppCompatResources.getDrawable(
+                                                        it.context,
+                                                        R.drawable.book_cover_image
+                                                    )!!.toBitmap(),
+                                                    Bitmap.CompressFormat.PNG
+                                                )
+                                            )
+                                        )
+                                }
+                                return false
+                            }
 
-                    this.binding.cardBookCoverTitle.visibility = View.GONE
+                            override fun onResourceReady(
+                                resource: Bitmap?,
+                                model: Any?,
+                                target: Target<Bitmap>?,
+                                dataSource: DataSource?,
+                                isFirstResource: Boolean
+                            ): Boolean {
+                                resource?.let { resource ->
+                                    binding.cardBookCoverTitle.visibility = View.GONE
+                                    binding.bookCard.setOnClickListener {
+                                        it.findNavController()
+                                            .navigate(
+                                                TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
+                                                    bookId,
+                                                    book,
+                                                    bookListViewModel.getBookBookmark(bookId),
+                                                    encodeBitmap(
+                                                        resource,
+                                                        Bitmap.CompressFormat.PNG
+                                                    )
+                                                )
+                                            )
+                                    }
+                                }
+                                return false
+                            }
+                        })
+                        .into(this.binding.cardBookCover)
                 } else {
-                    // Not sure why, but if scaling is not exactly here, it doesn't work...
-                    this.binding.cardBookCover.scaleType = ImageView.ScaleType.MATRIX
                     Glide
                         .with(this.itemView.context)
+                        .asBitmap()
                         .load(R.drawable.book_cover_image)
-                        .error(R.drawable.book_cover_image)
                         .placeholder(R.drawable.book_placeholder)
-                        .into(this.binding.cardBookCover)
-                    this.binding.cardBookCoverTitle.visibility = View.VISIBLE
+                        .into(object : CustomTarget<Bitmap>() {
+                            override fun onResourceReady(
+                                resource: Bitmap,
+                                transition: Transition<in Bitmap>?
+                            ) {
+                                binding.cardBookCover.setImageBitmap(resource)
+                                binding.cardBookCoverTitle.visibility = View.VISIBLE
+                                binding.bookCard.setOnClickListener {
+                                    it.findNavController()
+                                        .navigate(
+                                            TabFragmentDirections.actionTabFragmentToBookDetailsFragment(
+                                                bookId,
+                                                book,
+                                                bookListViewModel.getBookBookmark(bookId),
+                                                encodeBitmap(
+                                                    resource,
+                                                    Bitmap.CompressFormat.PNG
+                                                )
+                                            )
+                                        )
+                                }
+                            }
+
+                            override fun onLoadCleared(placeholder: Drawable?) {}
+                        })
                 }
             }
 
